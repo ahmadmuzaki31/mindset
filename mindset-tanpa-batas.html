@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindset Tanpa Batas — Carol Dweck</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Nunito:wght@300;400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a12;
+  --bg2: #0d0d1a;
+  --surface: #13131f;
+  --surface2: #1a1a2e;
+  --text: #e8e8f0;
+  --text-muted: #8888aa;
+  --border: rgba(255,255,255,0.07);
+  --c1: #4d96ff;
+  --c2: #ff6b6b;
+  --c3: #6bcb77;
+  --c4: #ffd93d;
+  --c5: #c77dff;
+  --c6: #ff9a3c;
+  --accent: #4d96ff;
+  --font-size: 17px;
+}
+.light-mode {
+  --bg: #f0f0f8;
+  --bg2: #e8e8f4;
+  --surface: #ffffff;
+  --surface2: #f4f4fc;
+  --text: #1a1a2e;
+  --text-muted: #5555aa;
+  --border: rgba(0,0,0,0.1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:var(--font-size)}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Nunito',sans-serif;
+  line-height:1.8;
+  overflow-x:hidden;
+  transition:background 0.4s,color 0.4s;
+}
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* CANVAS STARS */
+#starCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.5}
+
+/* PROGRESS BAR */
+#readProgress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--c1),var(--c5),var(--c2));z-index:1000;transition:width 0.1s;width:0%}
+
+/* SIDEBAR */
+#sidebar{
+  position:fixed;left:0;top:0;height:100vh;width:260px;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  z-index:100;padding:1.5rem 0;
+  transform:translateX(0);
+  transition:transform 0.3s ease;
+  overflow-y:auto;
+}
+#sidebar.hidden{transform:translateX(-100%)}
+.sidebar-logo{
+  padding:0 1.5rem 1.5rem;
+  border-bottom:1px solid var(--border);
+  margin-bottom:1rem;
+}
+.sidebar-logo h2{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;line-height:1.3;
+  color:var(--accent);
+}
+.nav-item{
+  display:flex;align-items:center;gap:0.75rem;
+  padding:0.6rem 1.5rem;
+  cursor:pointer;
+  border-left:3px solid transparent;
+  transition:all 0.2s;
+  font-size:0.85rem;font-weight:600;
+  color:var(--text-muted);
+}
+.nav-item:hover,.nav-item.active{
+  color:var(--text);
+  background:rgba(255,255,255,0.04);
+}
+.nav-item .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:currentColor;opacity:0.5}
+.nav-item.active .dot{opacity:1}
+.nav-read{margin-left:auto;font-size:0.7rem;padding:2px 6px;border-radius:10px;background:rgba(107,203,119,0.15);color:#6bcb77;display:none}
+.nav-item.read .nav-read{display:block}
+
+/* MENU TOGGLE */
+#menuToggle{
+  position:fixed;top:1rem;left:1rem;z-index:200;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text);border-radius:8px;padding:8px 12px;
+  cursor:pointer;font-size:1.1rem;transition:all 0.2s;
+  display:none;
+}
+
+/* TOOLBAR */
+#toolbar{
+  position:fixed;top:1rem;right:1rem;z-index:200;
+  display:flex;gap:0.5rem;align-items:center;
+}
+.toolbar-btn{
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text);border-radius:8px;padding:7px 12px;
+  cursor:pointer;font-size:0.85rem;font-family:'Nunito',sans-serif;
+  transition:all 0.2s;font-weight:600;
+}
+.toolbar-btn:hover{border-color:var(--accent);color:var(--accent)}
+#fontSlider{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:7px 12px;display:flex;align-items:center;gap:8px;
+  font-size:0.8rem;color:var(--text-muted);
+}
+#fontSlider input{width:70px;cursor:pointer;accent-color:var(--accent)}
+#backToTop{
+  position:fixed;bottom:2rem;right:2rem;z-index:200;
+  background:var(--accent);color:#fff;border:none;
+  border-radius:50%;width:44px;height:44px;font-size:1.2rem;
+  cursor:pointer;opacity:0;pointer-events:none;transition:all 0.3s;
+  box-shadow:0 4px 20px rgba(77,150,255,0.4);
+}
+#backToTop.show{opacity:1;pointer-events:all}
+
+/* MAIN LAYOUT */
+#main{
+  margin-left:260px;
+  min-height:100vh;
+  position:relative;
+  z-index:1;
+}
+
+/* COVER PAGE */
+#cover{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:4rem 3rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.cover-glow{
+  position:absolute;
+  width:600px;height:600px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(77,150,255,0.12) 0%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+  animation:pulseGlow 4s ease-in-out infinite;
+}
+@keyframes pulseGlow{
+  0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.8}
+  50%{transform:translate(-50%,-50%) scale(1.1);opacity:1}
+}
+.cover-tag{
+  font-family:'Space Mono',monospace;
+  font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--c1);margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp 0.8s 0.3s forwards;
+}
+.cover-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.5rem,6vw,4.5rem);
+  font-weight:900;line-height:1.1;
+  color:#fff;margin-bottom:0.5rem;
+  opacity:0;animation:fadeUp 0.8s 0.5s forwards;
+}
+.cover-title span{
+  background:linear-gradient(135deg,var(--c1),var(--c5));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.cover-sub{
+  font-size:1.1rem;color:var(--text-muted);max-width:500px;
+  margin:1.5rem auto 2.5rem;
+  opacity:0;animation:fadeUp 0.8s 0.7s forwards;
+}
+.cover-author{
+  font-family:'Space Mono',monospace;font-size:0.85rem;
+  color:var(--c1);letter-spacing:1px;
+  opacity:0;animation:fadeUp 0.8s 0.9s forwards;
+}
+.cover-btns{
+  display:flex;gap:1rem;margin-top:2.5rem;
+  flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:fadeUp 0.8s 1.1s forwards;
+}
+.btn-primary{
+  padding:0.8rem 2rem;border-radius:50px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--c1),var(--c5));
+  color:#fff;font-family:'Nunito',sans-serif;font-weight:700;font-size:1rem;
+  transition:all 0.3s;box-shadow:0 4px 20px rgba(77,150,255,0.3);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(77,150,255,0.5)}
+.btn-outline{
+  padding:0.8rem 2rem;border-radius:50px;cursor:pointer;
+  background:transparent;border:2px solid var(--border);
+  color:var(--text);font-family:'Nunito',sans-serif;font-weight:700;font-size:1rem;
+  transition:all 0.3s;
+}
+.btn-outline:hover{border-color:var(--c1);color:var(--c1)}
+.cover-scroll{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  font-size:0.75rem;color:var(--text-muted);letter-spacing:2px;
+  animation:bounce 2s infinite;
+  opacity:0;animation:fadeUp 0.8s 1.4s forwards, bounce 2s 2s infinite;
+}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* AFFIRMATION BANNER */
+#affirmBanner{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:1.5rem 2rem;margin:2rem 3rem;
+  display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;
+}
+.affirm-label{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--c5);white-space:nowrap}
+#affirmText{
+  font-style:italic;font-size:1.05rem;color:var(--text);flex:1;
+  transition:opacity 0.5s;
+}
+.affirm-btn{
+  background:rgba(199,125,255,0.1);border:1px solid rgba(199,125,255,0.3);
+  color:var(--c5);border-radius:8px;padding:6px 14px;cursor:pointer;
+  font-size:0.8rem;font-family:'Nunito',sans-serif;font-weight:700;white-space:nowrap;
+  transition:all 0.2s;
+}
+.affirm-btn:hover{background:rgba(199,125,255,0.2)}
+
+/* TABLE OF CONTENTS */
+#toc{padding:3rem;max-width:900px;margin:0 auto}
+.toc-title{
+  font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;
+  margin-bottom:2rem;color:var(--text);
+}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.toc-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:1.2rem 1.5rem;cursor:pointer;
+  transition:all 0.3s;position:relative;overflow:hidden;
+  border-left:4px solid var(--accent);
+}
+.toc-card:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,0.3)}
+.toc-num{
+  font-family:'Space Mono',monospace;font-size:0.7rem;
+  letter-spacing:2px;text-transform:uppercase;color:var(--accent);
+  margin-bottom:0.5rem;
+}
+.toc-name{font-weight:700;font-size:0.95rem;color:var(--text)}
+.toc-desc{font-size:0.8rem;color:var(--text-muted);margin-top:0.3rem}
+.toc-progress-ring{
+  position:absolute;right:1rem;top:1rem;
+  width:36px;height:36px;
+}
+
+/* SECTION/PAGE */
+.page{
+  padding:4rem 3rem;
+  max-width:900px;
+  margin:0 auto;
+  display:none;
+}
+.page.active{display:block}
+
+/* BAB HEADER */
+.chapter-header{
+  position:relative;padding:3rem 0 2rem;
+  border-bottom:1px solid var(--border);
+  margin-bottom:3rem;overflow:hidden;
+}
+.chap-num-bg{
+  position:absolute;right:-20px;top:-20px;
+  font-family:'Playfair Display',serif;
+  font-size:12rem;font-weight:900;
+  opacity:0.04;line-height:1;
+  color:var(--accent);
+  pointer-events:none;
+  user-select:none;
+}
+.chap-tag{
+  font-family:'Space Mono',monospace;
+  font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1rem;display:block;
+}
+.chap-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.2rem);font-weight:900;
+  color:#fff;line-height:1.1;
+  margin-bottom:1rem;
+}
+.chap-emoji{font-size:2.5rem;margin-bottom:1rem;display:block}
+.chap-desc{color:var(--text-muted);font-size:1rem;max-width:600px}
+
+/* CHAPTER PROGRESS */
+.chap-progress-bar{
+  height:4px;background:var(--surface2);
+  border-radius:2px;margin-bottom:2rem;overflow:hidden;
+}
+.chap-progress-fill{
+  height:100%;background:var(--accent);
+  border-radius:2px;transition:width 0.3s;width:0%;
+}
+
+/* CONTENT CARDS */
+.content-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:1.5rem 2rem;
+  margin:1.5rem 0;
+  border-left:4px solid var(--accent);
+  opacity:0;transform:translateY(20px);
+  transition:opacity 0.6s,transform 0.6s;
+}
+.content-card.visible{opacity:1;transform:translateY(0)}
+
+/* FACT BOX */
+.fact-box{
+  background:linear-gradient(135deg,rgba(77,150,255,0.08),rgba(199,125,255,0.05));
+  border:1px solid rgba(77,150,255,0.2);
+  border-radius:12px;padding:1.5rem;margin:1.5rem 0;
+  opacity:0;transform:translateY(20px);
+  transition:opacity 0.6s,transform 0.6s;
+}
+.fact-box.visible{opacity:1;transform:translateY(0)}
+.fact-box-header{
+  font-family:'Space Mono',monospace;font-size:0.7rem;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--c1);margin-bottom:0.75rem;
+}
+.fact-stat{
+  font-family:'Space Mono',monospace;font-size:1.8rem;font-weight:700;
+  color:var(--c1);display:block;
+}
+
+/* QUOTE */
+.quote-block{
+  position:relative;padding:1.5rem 2rem 1.5rem 2.5rem;
+  margin:2rem 0;
+  border-left:4px solid var(--accent);
+  background:var(--surface);border-radius:0 12px 12px 0;
+  opacity:0;transform:translateX(-20px);
+  transition:opacity 0.6s,transform 0.6s;
+}
+.quote-block.visible{opacity:1;transform:translateX(0)}
+.quote-block::before{
+  content:'"';
+  position:absolute;left:1rem;top:0;
+  font-family:'Playfair Display',serif;
+  font-size:4rem;line-height:1;
+  color:var(--accent);opacity:0.3;
+}
+.quote-text{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:1.15rem;color:var(--text);
+}
+.quote-author{
+  font-family:'Space Mono',monospace;font-size:0.75rem;
+  color:var(--text-muted);margin-top:0.75rem;
+  letter-spacing:1px;
+}
+.quote-share{
+  position:absolute;right:1rem;top:1rem;
+  background:transparent;border:1px solid var(--border);
+  color:var(--text-muted);border-radius:6px;padding:4px 8px;
+  cursor:pointer;font-size:0.75rem;font-family:'Nunito',sans-serif;
+  transition:all 0.2s;
+}
+.quote-share:hover{border-color:var(--accent);color:var(--accent)}
+
+/* DID YOU KNOW */
+.didyouknow{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;
+  display:flex;gap:1rem;align-items:flex-start;
+  opacity:0;transform:translateY(20px);
+  transition:opacity 0.6s,transform 0.6s;
+}
+.didyouknow.visible{opacity:1;transform:translateY(0)}
+.dyk-icon{font-size:1.5rem;flex-shrink:0}
+.dyk-label{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--c4);margin-bottom:0.3rem}
+.dyk-text{font-size:0.9rem;color:var(--text-muted)}
+
+/* DIVIDER */
+.divider{
+  display:flex;align-items:center;gap:1rem;margin:2.5rem 0;
+  opacity:0.4;
+}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--text-muted),transparent)}
+.divider span{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:2px;color:var(--text-muted);white-space:nowrap}
+
+/* PULSING GLOW QUOTE */
+.pulse-quote{
+  animation:quoteGlow 3s ease-in-out infinite;
+}
+@keyframes quoteGlow{
+  0%,100%{box-shadow:0 0 0 rgba(77,150,255,0)}
+  50%{box-shadow:0 0 30px rgba(77,150,255,0.15)}
+}
+
+/* COMPARISON TABLE BAB 1 */
+.toggle-wrap{display:flex;align-items:center;gap:1rem;margin:1.5rem 0;flex-wrap:wrap}
+.toggle-label{font-weight:700;font-size:0.95rem;transition:color 0.3s}
+.toggle-label.active{color:var(--accent)}
+.toggle-label.inactive{color:var(--text-muted)}
+.toggle-switch{
+  position:relative;width:56px;height:28px;cursor:pointer;
+}
+.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-track{
+  position:absolute;inset:0;background:var(--surface2);
+  border-radius:14px;transition:background 0.3s;
+  border:1px solid var(--border);
+}
+.toggle-thumb{
+  position:absolute;left:3px;top:3px;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--c2);transition:all 0.3s;
+}
+.toggle-switch input:checked ~ .toggle-track{background:rgba(107,203,119,0.1)}
+.toggle-switch input:checked ~ .toggle-thumb{transform:translateX(28px);background:var(--c3)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:12px;overflow:hidden}
+.compare-col{background:var(--surface);padding:1.2rem}
+.compare-col.fixed{border-top:3px solid var(--c2)}
+.compare-col.growth{border-top:3px solid var(--c3)}
+.compare-col h4{font-size:0.85rem;font-weight:700;margin-bottom:1rem;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:0.5rem}
+.compare-col.fixed h4{color:var(--c2)}
+.compare-col.growth h4{color:var(--c3)}
+.compare-item{
+  display:flex;align-items:flex-start;gap:0.5rem;
+  font-size:0.88rem;padding:0.5rem 0;
+  border-bottom:1px solid var(--border);
+  color:var(--text-muted);
+}
+.compare-item:last-child{border-bottom:none}
+.compare-item .icon{flex-shrink:0;margin-top:2px}
+
+/* QUIZ */
+.quiz-wrap{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:2rem;margin:2rem 0;
+}
+.quiz-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:1.5rem;color:var(--text)}
+.quiz-q{font-weight:700;font-size:0.95rem;margin-bottom:0.75rem;color:var(--text);line-height:1.5}
+.quiz-q-num{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--text-muted);margin-bottom:0.5rem;letter-spacing:1px}
+.quiz-options{display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.5rem}
+.quiz-opt{
+  padding:0.7rem 1rem;border-radius:8px;cursor:pointer;
+  background:var(--surface2);border:2px solid transparent;
+  font-size:0.9rem;font-family:'Nunito',sans-serif;
+  transition:all 0.2s;text-align:left;color:var(--text);
+}
+.quiz-opt:hover:not(:disabled){border-color:var(--accent);background:rgba(77,150,255,0.08)}
+.quiz-opt.correct{border-color:var(--c3);background:rgba(107,203,119,0.1);color:var(--c3)}
+.quiz-opt.wrong{border-color:var(--c2);background:rgba(255,107,107,0.1);color:var(--c2)}
+.quiz-feedback{
+  font-size:0.85rem;padding:0.75rem 1rem;border-radius:8px;
+  margin-bottom:1rem;display:none;
+}
+.quiz-feedback.show{display:block}
+.quiz-feedback.correct-fb{background:rgba(107,203,119,0.1);color:var(--c3);border:1px solid rgba(107,203,119,0.3)}
+.quiz-feedback.wrong-fb{background:rgba(255,107,107,0.1);color:var(--c2);border:1px solid rgba(255,107,107,0.3)}
+.quiz-score{
+  text-align:center;padding:1.5rem;
+  font-family:'Playfair Display',serif;font-size:1.5rem;
+  display:none;
+}
+.quiz-score.show{display:block}
+.quiz-score .score-val{font-size:3rem;font-weight:900;color:var(--accent)}
+.quiz-score .score-msg{font-size:0.95rem;font-family:'Nunito',sans-serif;color:var(--text-muted);margin-top:0.5rem}
+.quiz-retry{
+  background:transparent;border:2px solid var(--accent);
+  color:var(--accent);border-radius:8px;padding:8px 20px;
+  cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;
+  transition:all 0.2s;
+}
+.quiz-retry:hover{background:var(--accent);color:#fff}
+.quiz-counter{
+  display:flex;gap:6px;margin-bottom:1.5rem;
+}
+.quiz-dot{width:8px;height:8px;border-radius:50%;background:var(--surface2);transition:background 0.3s}
+.quiz-dot.done{background:var(--accent)}
+
+/* JOURNAL */
+.journal-wrap{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin:1.5rem 0}
+.journal-wrap h4{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:1rem}
+.journal-wrap textarea{
+  width:100%;min-height:120px;background:var(--surface2);
+  border:1px solid var(--border);border-radius:8px;padding:1rem;
+  color:var(--text);font-family:'Nunito',sans-serif;font-size:0.9rem;
+  resize:vertical;outline:none;transition:border-color 0.2s;
+  line-height:1.7;
+}
+.journal-wrap textarea:focus{border-color:var(--accent)}
+.journal-actions{display:flex;gap:0.5rem;margin-top:0.75rem;flex-wrap:wrap}
+.j-btn{
+  padding:7px 16px;border-radius:8px;cursor:pointer;font-size:0.85rem;
+  font-family:'Nunito',sans-serif;font-weight:700;border:none;transition:all 0.2s;
+}
+.j-save{background:var(--accent);color:#fff}
+.j-save:hover{opacity:0.9}
+.j-clear{background:var(--surface2);color:var(--text-muted);border:1px solid var(--border)}
+.j-view{background:var(--surface2);color:var(--text-muted);border:1px solid var(--border)}
+.j-notes-list{margin-top:1rem;display:none}
+.j-notes-list.show{display:block}
+.j-note-item{
+  background:var(--surface2);border-radius:8px;padding:0.75rem 1rem;
+  margin-bottom:0.5rem;font-size:0.85rem;
+}
+.j-note-ts{font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--text-muted);margin-bottom:0.3rem}
+
+/* RELATIONSHIP MAP */
+.rel-map{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:1.5rem;margin:1.5rem 0;
+}
+.rel-map h4{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:1rem}
+.rel-tiers{display:flex;flex-direction:column;gap:0.75rem}
+.rel-tier{
+  background:var(--surface2);border-radius:10px;padding:0.75rem 1rem;
+  border-left:3px solid var(--c4);
+}
+.rel-tier-label{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--c4);margin-bottom:0.5rem}
+.rel-tier-tags{display:flex;gap:0.4rem;flex-wrap:wrap}
+.rel-tag{
+  background:rgba(255,217,61,0.1);border:1px solid rgba(255,217,61,0.2);
+  color:var(--text);border-radius:20px;padding:3px 10px;font-size:0.8rem;
+  cursor:pointer;transition:all 0.2s;
+}
+.rel-tag:hover{background:rgba(255,217,61,0.2)}
+.rel-tag.support{border-color:var(--c3);background:rgba(107,203,119,0.1);color:var(--c3)}
+.rel-tag.hinder{border-color:var(--c2);background:rgba(255,107,107,0.1);color:var(--c2)}
+.rel-legend{display:flex;gap:1rem;margin-top:0.75rem;font-size:0.8rem}
+.rel-legend span{display:flex;align-items:center;gap:0.3rem;color:var(--text-muted)}
+
+/* CHECKLIST 30 DAYS */
+.checklist-wrap{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin:1.5rem 0}
+.checklist-stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:0.75rem;margin-bottom:1.5rem;
+}
+.cl-stat{
+  background:var(--surface2);border-radius:10px;padding:1rem;text-align:center;
+}
+.cl-stat-val{font-family:'Space Mono',monospace;font-size:1.5rem;font-weight:700;color:var(--accent)}
+.cl-stat-label{font-size:0.75rem;color:var(--text-muted);margin-top:0.2rem}
+.checklist-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));
+  gap:0.5rem;
+}
+.cl-day{
+  width:44px;height:44px;border-radius:8px;
+  background:var(--surface2);border:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;transition:all 0.2s;font-size:0.65rem;color:var(--text-muted);
+  font-family:'Space Mono',monospace;
+}
+.cl-day:hover{border-color:var(--accent)}
+.cl-day.checked{
+  background:rgba(107,203,119,0.15);
+  border-color:var(--c3);color:var(--c3);font-size:1rem;
+}
+.cl-day-num{font-size:0.55rem;opacity:0.5}
+
+/* AFFIRMATION DISPLAY */
+.affirm-daily{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:2rem;margin:1.5rem 0;text-align:center;
+}
+.affirm-daily p{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:1.2rem;color:var(--text);line-height:1.6;
+  transition:opacity 0.5s;
+}
+.affirm-change{
+  background:transparent;border:1px solid var(--border);
+  color:var(--text-muted);border-radius:8px;padding:8px 20px;
+  cursor:pointer;font-family:'Nunito',sans-serif;font-size:0.85rem;font-weight:700;
+  margin-top:1rem;transition:all 0.2s;
+}
+.affirm-change:hover{border-color:var(--c5);color:var(--c5)}
+
+/* COMMITMENT POPUP */
+#commitPop{
+  position:fixed;inset:0;z-index:500;
+  display:none;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);
+}
+#commitPop.show{display:flex}
+.commit-modal{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:2.5rem;max-width:480px;width:90%;
+  animation:modalIn 0.3s ease;
+}
+@keyframes modalIn{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
+.commit-modal h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:1rem}
+.commit-modal textarea{
+  width:100%;min-height:100px;background:var(--surface2);
+  border:1px solid var(--border);border-radius:8px;padding:1rem;
+  color:var(--text);font-family:'Nunito',sans-serif;font-size:0.9rem;
+  resize:none;outline:none;margin-bottom:1rem;
+}
+.commit-modal textarea:focus{border-color:var(--c5)}
+.commit-btns{display:flex;gap:0.75rem}
+.commit-save{flex:1;background:var(--c5);color:#fff;border:none;border-radius:8px;padding:10px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.95rem}
+.commit-close{background:var(--surface2);border:1px solid var(--border);color:var(--text-muted);border-radius:8px;padding:10px 16px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700}
+
+/* INFOGRAPHIC */
+.infographic{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1.5rem 0;
+}
+.info-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:1.2rem;text-align:center;
+}
+.info-card-icon{font-size:2rem;margin-bottom:0.75rem;display:block}
+.info-card-title{font-weight:700;font-size:0.85rem;margin-bottom:0.4rem;color:var(--accent)}
+.info-card-text{font-size:0.8rem;color:var(--text-muted)}
+
+/* NAVIGATION BUTTONS */
+.chap-nav{
+  display:flex;gap:1rem;margin-top:3rem;padding-top:2rem;
+  border-top:1px solid var(--border);flex-wrap:wrap;
+}
+.chap-nav-btn{
+  padding:0.8rem 1.5rem;border-radius:10px;cursor:pointer;
+  font-family:'Nunito',sans-serif;font-weight:700;font-size:0.9rem;
+  transition:all 0.2s;display:flex;align-items:center;gap:0.5rem;
+}
+.prev-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text-muted)}
+.prev-btn:hover{border-color:var(--accent);color:var(--accent)}
+.next-btn{background:var(--accent);border:none;color:#fff;margin-left:auto;
+  box-shadow:0 4px 15px rgba(77,150,255,0.3)}
+.next-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(77,150,255,0.4)}
+.mark-done-btn{
+  padding:0.8rem 1.5rem;border-radius:10px;cursor:pointer;
+  background:rgba(107,203,119,0.1);border:1px solid rgba(107,203,119,0.3);
+  color:var(--c3);font-family:'Nunito',sans-serif;font-weight:700;font-size:0.9rem;
+  transition:all 0.2s;
+}
+.mark-done-btn.done{background:rgba(107,203,119,0.2);border-color:var(--c3)}
+.mark-done-btn:hover{background:rgba(107,203,119,0.2)}
+
+/* CONFETTI */
+.confetti-piece{
+  position:fixed;width:8px;height:8px;border-radius:2px;
+  z-index:9999;pointer-events:none;
+  animation:confettiFall var(--dur) ease-in forwards;
+  top:-20px;
+}
+@keyframes confettiFall{
+  to{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+/* BREADCRUMB */
+.breadcrumb{
+  font-family:'Space Mono',monospace;font-size:0.7rem;
+  color:var(--text-muted);letter-spacing:1px;margin-bottom:1rem;
+}
+.breadcrumb span{color:var(--accent);cursor:pointer}
+.breadcrumb span:hover{text-decoration:underline}
+
+/* REFLECTION */
+.reflection-wrap{
+  background:var(--surface2);border:1px dashed var(--border);
+  border-radius:12px;padding:1.5rem;margin:1.5rem 0;
+}
+.reflection-wrap h4{font-weight:700;margin-bottom:1rem;color:var(--accent)}
+.reflection-q{font-size:0.9rem;color:var(--text-muted);margin-bottom:0.5rem;padding-left:1rem;border-left:2px solid var(--accent)}
+
+/* PROSE */
+p{margin-bottom:1.2rem;font-size:1rem;color:var(--text);line-height:1.85}
+h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin:2rem 0 1rem;color:var(--text)}
+h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin:1.5rem 0 0.75rem;color:var(--text)}
+strong{color:var(--accent);font-weight:700}
+
+/* TYPEWRITER */
+.typewriter{
+  overflow:hidden;white-space:nowrap;
+  border-right:2px solid var(--accent);
+  animation:typing 2s steps(40,end) forwards,blink 0.75s step-end infinite;
+}
+@keyframes typing{from{max-width:0}to{max-width:100%}}
+@keyframes blink{from,to{border-color:transparent}50%{border-color:var(--accent)}}
+
+/* FADE ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{
+  from{opacity:0}to{opacity:1}
+}
+
+/* GLOSSARY */
+.glossary-item{
+  padding:1rem 0;border-bottom:1px solid var(--border);
+  opacity:0;transform:translateY(10px);transition:opacity 0.5s,transform 0.5s;
+}
+.glossary-item.visible{opacity:1;transform:translateY(0)}
+.glossary-term{font-weight:700;color:var(--accent);font-family:'Playfair Display',serif;font-size:1.1rem}
+.glossary-def{color:var(--text-muted);font-size:0.9rem;margin-top:0.3rem}
+
+/* COPY NOTIFICATION */
+#copyNote{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);
+  background:var(--c3);color:#fff;border-radius:8px;padding:8px 20px;
+  font-size:0.85rem;font-weight:700;opacity:0;pointer-events:none;
+  transition:opacity 0.3s;z-index:999;
+}
+#copyNote.show{opacity:1}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  #sidebar{transform:translateX(-100%)}
+  #sidebar.mobile-open{transform:translateX(0)}
+  #main{margin-left:0}
+  #menuToggle{display:block}
+  .page{padding:3rem 1.5rem}
+  #cover{padding:5rem 1.5rem 3rem}
+  .compare-grid{grid-template-columns:1fr}
+  .toolbar-btn span.label{display:none}
+  #fontSlider{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="readProgress"></div>
+<canvas id="starCanvas"></canvas>
+<div id="copyNote">✓ Tersalin ke clipboard!</div>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <h2>Mindset<br>Tanpa Batas</h2>
+  </div>
+  <div id="navItems"></div>
+</nav>
+
+<!-- TOOLBAR -->
+<button id="menuToggle" onclick="toggleMenu()">☰</button>
+<div id="toolbar">
+  <div id="fontSlider">
+    <span>A</span>
+    <input type="range" min="14" max="20" value="17" id="fontRange" oninput="setFont(this.value)">
+    <span style="font-size:1.1em">A</span>
+  </div>
+  <button class="toolbar-btn" onclick="toggleMode()" id="modeBtn">🌙 <span class="label">Dark</span></button>
+</div>
+<button id="backToTop" onclick="scrollToTop()">↑</button>
+
+<!-- COMMITMENT POPUP -->
+<div id="commitPop">
+  <div class="commit-modal">
+    <h3>✍️ Komitmenku</h3>
+    <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1rem">Tuliskan komitmenmu untuk menerapkan Growth Mindset mulai hari ini:</p>
+    <textarea id="commitText" placeholder="Aku berkomitmen untuk..."></textarea>
+    <div class="commit-btns">
+      <button class="commit-save" onclick="saveCommit()">💾 Simpan Komitmen</button>
+      <button class="commit-close" onclick="closeCommit()">Tutup</button>
+    </div>
+    <div id="commitDisplay" style="margin-top:1rem;font-size:0.9rem;display:none"></div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+
+<!-- COVER -->
+<section id="page-cover" class="page active">
+  <div id="cover">
+    <div class="cover-glow"></div>
+    <div class="cover-tag">📚 Ebook Interaktif &middot; Berdasarkan Riset Carol Dweck</div>
+    <h1 class="cover-title">Mindset<br><span>Tanpa Batas</span></h1>
+    <p class="cover-sub">Panduan Membangun Growth Mindset yang akan mengubah cara kamu melihat tantangan, kegagalan, dan potensi dirimu sendiri.</p>
+    <div class="cover-author">✦ Carol Dweck &middot; Stanford University ✦</div>
+    <div class="cover-btns">
+      <button class="btn-primary" onclick="goTo('toc')">Mulai Membaca 🚀</button>
+      <button class="btn-outline" onclick="goTo('glossary')">Daftar Istilah 📖</button>
+    </div>
+    <p class="cover-scroll">↓ SCROLL ↓</p>
+  </div>
+
+  <!-- AFFIRMATION -->
+  <div id="affirmBanner">
+    <span class="affirm-label">✦ Afirmasi Hari Ini</span>
+    <p id="affirmText"></p>
+    <button class="affirm-btn" onclick="nextAffirm()">Afirmasi Lain ✨</button>
+  </div>
+</section>
+
+<!-- TABLE OF CONTENTS -->
+<section id="page-toc" class="page">
+  <div id="toc">
+    <div class="breadcrumb"><span onclick="goTo('cover')">Beranda</span> › Daftar Isi</div>
+    <h2 class="toc-title">📋 Daftar Isi</h2>
+    <p style="color:var(--text-muted);margin-bottom:2rem">Pilih bab yang ingin kamu baca. Progresmu tersimpan secara otomatis.</p>
+    <div class="toc-grid" id="tocGrid"></div>
+    <div style="margin-top:2rem">
+      <button class="btn-primary" onclick="goTo('chapter-1')">Mulai dari Awal →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 1 -->
+<section id="page-chapter-1" class="page">
+  <div class="page" style="display:block">
+    <div class="breadcrumb"><span onclick="goTo('cover')">Beranda</span> › <span onclick="goTo('toc')">Daftar Isi</span> › Bab 1</div>
+    <div class="chap-progress-bar"><div class="chap-progress-fill" id="cp1"></div></div>
+    <div class="chapter-header" style="--accent:var(--c1)">
+      <div class="chap-num-bg">01</div>
+      <span class="chap-tag" style="color:var(--c1)">BAB 1 &middot; FONDASI</span>
+      <span class="chap-emoji">🧠</span>
+      <h1 class="chap-title typewriter" id="ct1">Apa Itu Mindset?</h1>
+      <p class="chap-desc">Kenali keyakinan yang selama ini diam-diam menentukan setiap pilihan dan reaksimu.</p>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c1)">
+      <p>Hei, kamu pernah nggak tiba-tiba merasa udah "bukan tipe orang yang bisa" melakukan sesuatu — sebelum bahkan mencobanya? Atau sebaliknya, kamu percaya bahwa dengan usaha yang cukup, kamu bisa menguasai hal apapun?</p>
+      <p>Nah, kedua keyakinan itu bukan sekadar perasaan. Mereka punya nama ilmiah, dan penelitian selama lebih dari 30 tahun membuktikan bahwa keyakinan itu <strong>secara harfiah menentukan nasibmu</strong>.</p>
+    </div>
+
+    <div class="quote-block pulse-quote" style="--accent:var(--c1)">
+      <button class="quote-share" onclick="copyQuote('Dalam setiap situasi, pilihannya ada di tanganmu untuk tumbuh. — Carol Dweck')">📋 Salin</button>
+      <p class="quote-text">Dalam setiap situasi, pilihannya ada di tanganmu untuk tumbuh.</p>
+      <p class="quote-author">— Carol Dweck, Stanford University</p>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c1)">
+      <h2>Apa Itu Mindset Menurut Carol Dweck?</h2>
+      <p>Carol Dweck adalah psikolog dari <strong>Universitas Stanford</strong> yang menghabiskan lebih dari tiga dekade meneliti satu pertanyaan sederhana tapi dahsyat: <em>Mengapa ada orang yang terus berkembang sementara yang lain stagnan?</em></p>
+      <p>Jawabannya mengejutkan dunia ilmu pengetahuan: bukan IQ, bukan bakat, bukan keberuntungan. Jawabannya adalah <strong>mindset</strong> — yaitu keyakinan fundamental tentang sifat dasar kemampuanmu sendiri.</p>
+      <p>Dweck menemukan dua tipe mindset yang berbeda secara drastis:</p>
+    </div>
+
+    <div class="fact-box" style="border-color:rgba(77,150,255,0.3)">
+      <div class="fact-box-header">📊 Fakta Ilmiah · Stanford University</div>
+      <span class="fact-stat">+40%</span>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.5rem">Peningkatan prestasi siswa yang diajarkan growth mindset dibanding kelompok kontrol dalam studi longitudinal Dweck selama 2 tahun.</p>
+    </div>
+
+    <!-- TOGGLE COMPARISON -->
+    <div class="content-card" style="--accent:var(--c1)">
+      <h3>⚖️ Fixed vs Growth Mindset</h3>
+      <p style="font-size:0.9rem;color:var(--text-muted)">Geser toggle untuk membandingkan kedua mindset:</p>
+      <div class="toggle-wrap">
+        <span class="toggle-label" id="tl-fixed" style="color:var(--c2)">🔒 Fixed Mindset</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="mindsetToggle" onchange="toggleMindset(this)">
+          <span class="toggle-track"></span>
+          <span class="toggle-thumb"></span>
+        </label>
+        <span class="toggle-label" id="tl-growth" style="color:var(--text-muted)">🌱 Growth Mindset</span>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-col fixed" id="fixedCol">
+          <h4>🔒 Fixed Mindset</h4>
+          <div class="compare-item"><span class="icon">❌</span><span>Kemampuan itu bawaan lahir, tidak bisa diubah</span></div>
+          <div class="compare-item"><span class="icon">❌</span><span>Tantangan = ancaman terhadap identitas</span></div>
+          <div class="compare-item"><span class="icon">❌</span><span>Menyerah ketika menemui kesulitan</span></div>
+          <div class="compare-item"><span class="icon">❌</span><span>Kritik = serangan pribadi</span></div>
+          <div class="compare-item"><span class="icon">❌</span><span>Kesuksesan orang lain = ancaman</span></div>
+          <div class="compare-item"><span class="icon">❌</span><span>"Saya memang nggak berbakat di sini"</span></div>
+        </div>
+        <div class="compare-col growth" id="growthCol">
+          <h4>🌱 Growth Mindset</h4>
+          <div class="compare-item"><span class="icon">✅</span><span>Kemampuan berkembang melalui usaha & latihan</span></div>
+          <div class="compare-item"><span class="icon">✅</span><span>Tantangan = kesempatan untuk belajar</span></div>
+          <div class="compare-item"><span class="icon">✅</span><span>Tekun menghadapi rintangan</span></div>
+          <div class="compare-item"><span class="icon">✅</span><span>Kritik = umpan balik yang berguna</span></div>
+          <div class="compare-item"><span class="icon">✅</span><span>Kesuksesan orang lain = inspirasi</span></div>
+          <div class="compare-item"><span class="icon">✅</span><span>"Belum bisa, tapi terus belajar"</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="didyouknow">
+      <span class="dyk-icon">💡</span>
+      <div>
+        <div class="dyk-label">Tahukah Kamu?</div>
+        <p class="dyk-text">Kata kunci growth mindset adalah kata "<strong>YET</strong>" (belum). "Saya belum bisa" jauh lebih powerful daripada "Saya tidak bisa" — karena kata "belum" mengandung kemungkinan masa depan.</p>
+      </div>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c1)">
+      <h2>Bakat ≠ Takdir</h2>
+      <p>Orang dengan <strong>fixed mindset</strong> percaya bahwa bakat adalah sesuatu yang kamu miliki atau tidak miliki — seperti golongan darah, sudah ditentukan sejak lahir. Mereka cenderung menghindari tantangan karena takut terlihat "tidak pintar."</p>
+      <p>Sebaliknya, orang dengan <strong>growth mindset</strong> percaya bahwa kemampuan seperti otot: bisa dilatih dan diperkuat. Mereka melihat usaha bukan sebagai tanda kelemahan, tapi sebagai jalan menuju penguasaan.</p>
+      <p>Ini bukan soal optimisme buta. Ini soal pemahaman neurosains modern: otak kita <strong>neuroplastis</strong> — ia benar-benar berubah dan tumbuh seiring pengalaman baru. Kegagalan bukan akhir cerita; itu adalah data.</p>
+    </div>
+
+    <div class="divider"><span>✦ ✦ ✦</span></div>
+
+    <!-- MINI QUIZ BAB 1 -->
+    <div class="quiz-wrap" id="quiz1">
+      <h3 class="quiz-title">🧩 Kuis Mini: Kamu yang Mana?</h3>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem">Jawab 5 pertanyaan berikut untuk mengenal mindset-mu!</p>
+      <div class="quiz-counter" id="qc1"></div>
+      <div id="q1-container"></div>
+      <div id="q1-score" class="quiz-score"></div>
+    </div>
+
+    <div class="reflection-wrap" style="--accent:var(--c1)">
+      <h4>💭 Pertanyaan Refleksi</h4>
+      <p class="reflection-q">Dalam bidang apa kamu punya fixed mindset? Apa yang membuatmu percaya kemampuanmu di situ tidak bisa berkembang?</p>
+      <p class="reflection-q" style="margin-top:0.75rem">Kapan terakhir kali kamu menghindari sesuatu karena takut terlihat tidak mampu?</p>
+    </div>
+
+    <div class="chap-nav">
+      <button class="chap-nav-btn prev-btn" onclick="goTo('toc')">← Daftar Isi</button>
+      <button class="mark-done-btn" id="done1" onclick="markDone('chapter-1',1)">✓ Tandai Selesai</button>
+      <button class="chap-nav-btn next-btn" onclick="goTo('chapter-2')">Bab 2 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 2 -->
+<section id="page-chapter-2" class="page">
+  <div class="page" style="display:block">
+    <div class="breadcrumb"><span onclick="goTo('cover')">Beranda</span> › <span onclick="goTo('toc')">Daftar Isi</span> › Bab 2</div>
+    <div class="chap-progress-bar"><div class="chap-progress-fill" id="cp2"></div></div>
+    <div class="chapter-header" style="--accent:var(--c2)">
+      <div class="chap-num-bg">02</div>
+      <span class="chap-tag" style="color:var(--c2)">BAB 2 &middot; KEKUATAN BATIN</span>
+      <span class="chap-emoji">💪</span>
+      <h1 class="chap-title" id="ct2">Kekuatan Resiliensi</h1>
+      <p class="chap-desc">Mengapa sebagian orang bangkit dari kegagalan, sementara yang lain tenggelam di dalamnya.</p>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c2)">
+      <p>Pernah gagal, lalu tiba-tiba suara dalam kepalamu mulai berkata: <em>"Ya udah, kamu memang nggak bisa", "Malu banget sih", "Dasar idiot"</em>? Kamu nggak sendirian. Tapi tahukah kamu bahwa reaksi itulah yang membedakan orang yang akhirnya bangkit — dan yang tidak?</p>
+    </div>
+
+    <div class="quote-block" style="--accent:var(--c2)">
+      <button class="quote-share" onclick="copyQuote('Bukan kegagalan itu sendiri yang menghancurkanmu — tapi caramu berbicara kepada dirimu sendiri setelah gagal. — Carol Dweck')">📋 Salin</button>
+      <p class="quote-text">Bukan kegagalan itu sendiri yang menghancurkanmu — tapi caramu berbicara kepada dirimu sendiri setelah gagal.</p>
+      <p class="quote-author">— Carol Dweck</p>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c2)">
+      <h2>Rich Vocabulary vs Poor Vocabulary</h2>
+      <p>Penelitian menunjukkan bahwa orang sukses punya <strong>"kosakata emosi yang kaya"</strong>. Mereka bisa membedakan antara rasa kecewa, frustrasi, malu, sedih, dan marah — alih-alih meratakan semua perasaan negatif menjadi satu: "gagal."</p>
+      <p>Kenapa ini penting? Karena otak kita merespons lebih tepat ketika kita bisa memberi nama yang spesifik pada emosi. Ini disebut <strong>emotional granularity</strong> — dan ini bisa dilatih!</p>
+    </div>
+
+    <div class="fact-box" style="border-color:rgba(255,107,107,0.3)">
+      <div class="fact-box-header" style="color:var(--c2)">📊 Fakta Ilmiah · UC Berkeley</div>
+      <span class="fact-stat" style="color:var(--c2)">90%</span>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.5rem">Penelitian Lisa Feldman Barrett menemukan bahwa 90% emosi yang kita rasakan adalah hasil konstruksi otak — bukan refleksi realitas. Artinya, cara kita menafsirkan kegagalan bisa diubah.</p>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c2)">
+      <h2>Kegagalan = Identitas atau Pelajaran?</h2>
+      <p>Orang dengan <strong>fixed mindset</strong> menganggap kegagalan sebagai cermin diri: <em>"Saya gagal ujian = Saya bodoh."</em> Ini menciptakan spiral stres yang menghancurkan — setiap komentar negatif diri memperburuk performa di masa depan.</p>
+      <p>Sebaliknya, orang dengan <strong>growth mindset</strong> melihat kegagalan sebagai data: <em>"Ujian ini menunjukkan celah yang perlu saya pelajari lebih dalam."</em> Sikap ini menghidupkan <strong>flourishing</strong> — keadaan berkembang dan thriving yang didukung oleh riset positif psikologi Martin Seligman.</p>
+    </div>
+
+    <div class="didyouknow">
+      <span class="dyk-icon">🔬</span>
+      <div>
+        <div class="dyk-label">Tahukah Kamu?</div>
+        <p class="dyk-text">Dalam studi Dweck, siswa yang diberi pujian "Kamu pintar!" setelah berhasil cenderung <strong>menolak tantangan baru</strong> — takut merusak label "pintar" mereka. Siswa yang dipuji "Kamu bekerja keras!" justru lebih berani mengambil tantangan sulit.</p>
+      </div>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c2)">
+      <h2>Autoregulasi: Senjata Anti-Stres</h2>
+      <p><strong>Autoregulasi</strong> adalah kemampuan untuk mengatur reaksi emosional dan perilakumu — terutama saat tekanan tinggi. Ini bukan soal menekan emosi, tapi mengelolanya dengan cerdas.</p>
+      <p>Komitmen yang kuat pada tujuan adalah salah satu bentuk autoregulasi paling efektif. Ketika kamu punya alasan yang jelas mengapa kamu melakukan sesuatu, otak lebih mudah melewati hambatan emosional sementara.</p>
+    </div>
+
+    <div class="divider"><span>✦ JURNAL REFLEKSI ✦</span></div>
+
+    <!-- JURNAL -->
+    <div class="journal-wrap" id="j2">
+      <h4>📓 Jurnal Positif dari Kegagalan</h4>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem">Tuliskan 3 hal yang kamu pelajari dari pengalaman gagal terbarumu:</p>
+      <textarea id="jt2" placeholder="1. Saya belajar bahwa...&#10;2. Ke depannya saya akan...&#10;3. Hal positif yang tidak saya sadari sebelumnya adalah..."></textarea>
+      <div class="journal-actions">
+        <button class="j-btn j-save" onclick="saveJournal('j2','jt2')">💾 Simpan</button>
+        <button class="j-btn j-clear" onclick="clearJournal('jt2')">🗑 Hapus</button>
+        <button class="j-btn j-view" onclick="viewJournal('j2')">📋 Lihat Catatan</button>
+      </div>
+      <div class="j-notes-list" id="j2-notes"></div>
+    </div>
+
+    <!-- QUIZ BAB 2 -->
+    <div class="quiz-wrap" id="quiz2">
+      <h3 class="quiz-title">🧩 Kuis: Resiliensi-mu Seberapa Kuat?</h3>
+      <div class="quiz-counter" id="qc2"></div>
+      <div id="q2-container"></div>
+      <div id="q2-score" class="quiz-score"></div>
+    </div>
+
+    <div class="reflection-wrap" style="--accent:var(--c2)">
+      <h4>💭 Pertanyaan Refleksi</h4>
+      <p class="reflection-q">Bagaimana kamu biasanya berbicara kepada dirimu sendiri saat gagal? Apakah kamu seorang teman yang baik untuk dirimu sendiri?</p>
+    </div>
+
+    <div class="chap-nav">
+      <button class="chap-nav-btn prev-btn" onclick="goTo('chapter-1')">← Bab 1</button>
+      <button class="mark-done-btn" id="done2" onclick="markDone('chapter-2',2)">✓ Tandai Selesai</button>
+      <button class="chap-nav-btn next-btn" onclick="goTo('chapter-3')">Bab 3 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 3 -->
+<section id="page-chapter-3" class="page">
+  <div class="page" style="display:block">
+    <div class="breadcrumb"><span onclick="goTo('cover')">Beranda</span> › <span onclick="goTo('toc')">Daftar Isi</span> › Bab 3</div>
+    <div class="chap-progress-bar"><div class="chap-progress-fill" id="cp3"></div></div>
+    <div class="chapter-header" style="--accent:var(--c3)">
+      <div class="chap-num-bg">03</div>
+      <span class="chap-tag" style="color:var(--c3)">BAB 3 &middot; PENGARUH EKSTERNAL</span>
+      <span class="chap-emoji">🌍</span>
+      <h1 class="chap-title" id="ct3">Pengaruh Lingkungan</h1>
+      <p class="chap-desc">Siapa yang membentukmu — dan bagaimana kamu bisa memilih lingkunganmu dengan bijak.</p>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c3)">
+      <p>Kamu lahir dengan potensi luar biasa. Tapi seperti benih yang butuh tanah yang tepat, mindset-mu sangat dipengaruhi oleh lingkungan di mana kamu tumbuh dan tinggal. Pertanyaannya: <strong>seberapa besar pengaruh itu, dan apakah kamu bisa mengubahnya?</strong></p>
+    </div>
+
+    <div class="quote-block" style="--accent:var(--c3)">
+      <button class="quote-share" onclick="copyQuote('Kamu adalah rata-rata dari lima orang yang paling sering kamu habiskan waktu bersama. — Jim Rohn')">📋 Salin</button>
+      <p class="quote-text">Kamu adalah rata-rata dari lima orang yang paling sering kamu habiskan waktu bersama.</p>
+      <p class="quote-author">— Jim Rohn</p>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c3)">
+      <h2>Korelasi ≠ Kausalitas</h2>
+      <p>Ini pelajaran penting dari riset Carol Dweck: lingkungan yang baik <strong>berkorelasi</strong> dengan growth mindset, tapi lingkungan tidak secara langsung <em>menyebabkan</em> mindset tertentu. Artinya? <strong>Kamu tetap punya pilihan</strong>.</p>
+      <p>Bahkan anak yang tumbuh dalam lingkungan penuh kritik dan ketidakstabilan bisa membangun growth mindset — asalkan mereka sadar akan pilihan tersebut. Kesadaran adalah kunci pertama.</p>
+    </div>
+
+    <div class="fact-box" style="border-color:rgba(107,203,119,0.3)">
+      <div class="fact-box-header" style="color:var(--c3)">📊 Fakta Ilmiah · Columbia University</div>
+      <span class="fact-stat" style="color:var(--c3)">2x lebih</span>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.5rem">Anak yang dipuji atas prosesnya ("kerja kerasmu luar biasa!") dua kali lebih mungkin memilih tugas yang lebih sulit dibanding anak yang dipuji atas hasilnya ("kamu pintar sekali!").</p>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c3)">
+      <h2>Cara Orang Tua Membentuk Mindset</h2>
+      <p>Riset menunjukkan bahwa orang tua yang kaya cenderung menggunakan <strong>kosakata lebih kaya, kalimat lebih panjang, dan sikap lebih eksplanatif</strong>. Mereka menjelaskan mengapa sesuatu itu salah, bukan sekadar melarang.</p>
+      <p>Dampaknya: anak membangun model dunia yang lebih kaya, lebih percaya bahwa lingkungan aman untuk dicoba dan gagal. Sebaliknya, pola asuh yang otoriter dan tidak eksplanatif cenderung melahirkan mindset yang lebih kaku dan takut mengambil risiko.</p>
+      <p>Tapi ingat — ini bukan untuk menyalahkan siapapun. Ini adalah peta, bukan nasib.</p>
+    </div>
+
+    <div class="didyouknow">
+      <span class="dyk-icon">🎓</span>
+      <div>
+        <div class="dyk-label">Tahukah Kamu?</div>
+        <p class="dyk-text">Guru yang berkata <em>"Saya memberikan feedback ini karena saya percaya kamu mampu mencapai standar tinggi"</em> menghasilkan siswa yang jauh lebih mau merevisi pekerjaan mereka dibanding guru yang hanya berkata <em>"Ada beberapa hal yang perlu diperbaiki."</em></p>
+      </div>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c3)">
+      <h2>Memilih Lingkaran yang Tepat</h2>
+      <p>Teman-temanmu adalah cermin dan peluncur. Mereka mencerminkan siapa kamu sekarang dan bisa meluncurkan kamu ke versi yang lebih baik — atau sebaliknya, menarikmu mundur.</p>
+      <p>Tanda-tanda <strong>lingkungan growth mindset</strong>: mereka merayakan progresmu, bukan hanya hasilmu. Mereka jujur saat kamu salah tapi tetap menyemangatimu. Mereka sendiri terus belajar dan berkembang.</p>
+      <p>Tanda-tanda <strong>toxic environment</strong>: gosip lebih sering dari diskusi. Kegagalan dipakai sebagai senjata. Ada kompetisi yang tidak sehat di mana kesuksesan seseorang terasa mengancam yang lain.</p>
+    </div>
+
+    <!-- QUIZ BAB 3 -->
+    <div class="quiz-wrap" id="quiz3">
+      <h3 class="quiz-title">🧩 Kuis: Seberapa Sehat Lingkunganmu?</h3>
+      <div class="quiz-counter" id="qc3"></div>
+      <div id="q3-container"></div>
+      <div id="q3-score" class="quiz-score"></div>
+    </div>
+
+    <div class="reflection-wrap" style="--accent:var(--c3)">
+      <h4>💭 Pertanyaan Refleksi</h4>
+      <p class="reflection-q">Setelah bertemu siapa kamu biasanya merasa lebih semangat dan termotivasi? Setelah bertemu siapa kamu biasanya merasa lebih kecil dan lelah?</p>
+    </div>
+
+    <div class="chap-nav">
+      <button class="chap-nav-btn prev-btn" onclick="goTo('chapter-2')">← Bab 2</button>
+      <button class="mark-done-btn" id="done3" onclick="markDone('chapter-3',3)">✓ Tandai Selesai</button>
+      <button class="chap-nav-btn next-btn" onclick="goTo('chapter-4')">Bab 4 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 4 -->
+<section id="page-chapter-4" class="page">
+  <div class="page" style="display:block">
+    <div class="breadcrumb"><span onclick="goTo('cover')">Beranda</span> › <span onclick="goTo('toc')">Daftar Isi</span> › Bab 4</div>
+    <div class="chap-progress-bar"><div class="chap-progress-fill" id="cp4"></div></div>
+    <div class="chapter-header" style="--accent:var(--c4)">
+      <div class="chap-num-bg">04</div>
+      <span class="chap-tag" style="color:var(--c4)">BAB 4 &middot; HUBUNGAN</span>
+      <span class="chap-emoji">🔗</span>
+      <h1 class="chap-title" id="ct4">Hierarki Hubungan</h1>
+      <p class="chap-desc">Membangun jaringan yang saling menguatkan growth mindset satu sama lain.</p>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c4)">
+      <p>Kamu mungkin pernah dengar bahwa manusia adalah makhluk sosial. Tapi tahukah kamu bahwa <em>kualitas hubunganmu</em> adalah salah satu prediktor terkuat dari mindset, kebahagiaan, dan kesuksesanmu jangka panjang?</p>
+      <p>Bukan sekadar siapa yang kamu kenal — tapi <strong>bagaimana kamu memposisikan mereka dalam hidupmu</strong>.</p>
+    </div>
+
+    <div class="quote-block" style="--accent:var(--c4)">
+      <button class="quote-share" onclick="copyQuote('Tunjukkan nilai-nilai seseorang bukan dari kata-katanya, tapi dari orang-orang yang ia pilih untuk dekat. — Anonim')">📋 Salin</button>
+      <p class="quote-text">Tunjukkan nilai-nilai seseorang bukan dari kata-katanya, tapi dari orang-orang yang ia pilih untuk dekat.</p>
+      <p class="quote-author">— Anonim</p>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c4)">
+      <h2>Hierarki Optimal Hubungan</h2>
+      <p>Berdasarkan riset tentang perkembangan psikologis yang sehat, ada urutan pengaruh yang optimal dalam kehidupan seseorang:</p>
+    </div>
+
+    <div class="rel-map">
+      <h4>🗺 Peta Hierarki Hubunganmu</h4>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem">Klik nama untuk menandai apakah mereka mendukung atau menghambat pertumbuhanmu:</p>
+      <div class="rel-tiers" id="relTiers"></div>
+      <div class="rel-legend">
+        <span><span style="color:var(--c3)">●</span> Mendukung pertumbuhan</span>
+        <span><span style="color:var(--c2)">●</span> Perlu dipertimbangkan ulang</span>
+        <span>● Belum dievaluasi</span>
+      </div>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c4)">
+      <h2>Same Values: Fondasi Inner Circle</h2>
+      <p><strong>Nilai yang sama</strong> adalah fondasi terkuat dari hubungan yang bertahan dan saling menguatkan. Bukan berarti kalian harus identik — tapi ada kesepakatan fundamental tentang apa yang penting: kejujuran, pertumbuhan, saling mendukung.</p>
+      <p>Hubungan yang dibangun di atas "intimidation" — di mana satu pihak takut atau tertekan oleh yang lain — tidak bisa menumbuhkan growth mindset. Justru sebaliknya: ia memupuk fixed mindset karena menciptakan lingkungan yang tidak aman untuk mencoba dan gagal.</p>
+    </div>
+
+    <div class="fact-box" style="border-color:rgba(255,217,61,0.3)">
+      <div class="fact-box-header" style="color:var(--c4)">📊 Fakta Ilmiah · Harvard Study of Adult Development</div>
+      <span class="fact-stat" style="color:var(--c4)">80 tahun</span>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.5rem">Studi terpanjang tentang kebahagiaan manusia (berlangsung 80+ tahun) menyimpulkan: <strong>kualitas hubungan adalah prediktor terkuat kebahagiaan dan kesehatan</strong> — jauh melebihi kekayaan, ketenaran, atau IQ.</p>
+    </div>
+
+    <!-- QUIZ BAB 4 -->
+    <div class="quiz-wrap" id="quiz4">
+      <h3 class="quiz-title">🧩 Kuis: Inner Circle-mu Sudah Sehat?</h3>
+      <div class="quiz-counter" id="qc4"></div>
+      <div id="q4-container"></div>
+      <div id="q4-score" class="quiz-score"></div>
+    </div>
+
+    <div class="reflection-wrap" style="--accent:var(--c4)">
+      <h4>💭 Pertanyaan Refleksi</h4>
+      <p class="reflection-q">Siapa satu orang di hidupmu yang paling mendorongmu untuk terus berkembang? Sudahkah kamu berterima kasih padanya hari ini?</p>
+    </div>
+
+    <div class="chap-nav">
+      <button class="chap-nav-btn prev-btn" onclick="goTo('chapter-3')">← Bab 3</button>
+      <button class="mark-done-btn" id="done4" onclick="markDone('chapter-4',4)">✓ Tandai Selesai</button>
+      <button class="chap-nav-btn next-btn" style="--accent:var(--c4);background:var(--c4)" onclick="goTo('chapter-5')">Bab 5 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 5 -->
+<section id="page-chapter-5" class="page">
+  <div class="page" style="display:block">
+    <div class="breadcrumb"><span onclick="goTo('cover')">Beranda</span> › <span onclick="goTo('toc')">Daftar Isi</span> › Bab 5</div>
+    <div class="chap-progress-bar"><div class="chap-progress-fill" id="cp5"></div></div>
+    <div class="chapter-header" style="--accent:var(--c5)">
+      <div class="chap-num-bg">05</div>
+      <span class="chap-tag" style="color:var(--c5)">BAB 5 &middot; KEPUTUSAN BESAR</span>
+      <span class="chap-emoji">⚡</span>
+      <h1 class="chap-title" id="ct5">Komitmen Berisiko Tinggi</h1>
+      <p class="chap-desc">Kapan harus bertahan, kapan harus pergi — dan bagaimana growth mindset membantumu memutuskan.</p>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c5)">
+      <p>Ada dua kesalahan fatal yang sering dilakukan orang: <strong>menyerah terlalu cepat</strong> ketika belum waktunya, atau <strong>bertahan terlalu lama</strong> dalam sesuatu yang sudah tidak lagi melayani pertumbuhanmu. Growth mindset membantumu membedakan keduanya.</p>
+    </div>
+
+    <div class="quote-block" style="--accent:var(--c5)">
+      <button class="quote-share" onclick="copyQuote('Keberanian sejati bukan hanya tentang bertahan — tapi juga tentang mengetahui kapan harus melanjutkan ke babak berikutnya. — Anonim')">📋 Salin</button>
+      <p class="quote-text">Keberanian sejati bukan hanya tentang bertahan — tapi juga tentang mengetahui kapan harus melanjutkan ke babak berikutnya.</p>
+      <p class="quote-author">— Anonim</p>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c5)">
+      <h2>High Risk = High Commitment</h2>
+      <p>Dalam pengambilan keputusan, ada prinsip penting: <strong>semakin tinggi risikonya, semakin dalam komitmen yang dibutuhkan</strong>. Ini bukan berarti kamu harus selalu mengambil risiko besar — tapi ketika kamu memilih untuk terjun ke sesuatu yang berisiko tinggi, setengah-setengah adalah resep bencana.</p>
+      <p>Orang dengan growth mindset justru lebih berani mengambil risiko karena mereka tidak mendefinisikan kegagalan sebagai bagian dari identitas mereka. Bagi mereka, risiko adalah biaya dari pertumbuhan.</p>
+    </div>
+
+    <div class="fact-box" style="border-color:rgba(199,125,255,0.3)">
+      <div class="fact-box-header" style="color:var(--c5)">📊 Studi Kasus · K. Anders Ericsson</div>
+      <span class="fact-stat" style="color:var(--c5)">10.000 jam</span>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.5rem">Teori "10.000 jam latihan" Ericsson bukan tentang durasi semata — tapi tentang <strong>latihan terencana (deliberate practice)</strong>: latihan yang fokus pada kelemahan spesifik, dapat dikalibrasi, dan disertai refleksi konstan.</p>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c5)">
+      <h2>Red Flag vs Growing Pain</h2>
+      <p>Ini adalah seni yang perlu kamu kuasai: membedakan antara <strong>red flag</strong> (tanda bahaya nyata yang harus kamu dengarkan) dan <strong>growing pain</strong> (ketidaknyamanan yang merupakan bagian normal dari pertumbuhan).</p>
+      <p><strong>Growing pain</strong> terasa seperti: kesulitan yang menantang, rasa tidak nyaman karena berada di luar zona nyaman, kekhawatiran tentang apakah kamu cukup baik. Ini adalah sinyal bahwa kamu sedang berkembang.</p>
+      <p><strong>Red flag</strong> terasa seperti: nilai-nilai intimu terus-menerus dilanggar, kesehatan fisik atau mentalmu terus memburuk, lingkungan yang secara aktif menghambat pertumbuhanmu dan menolak perubahan positif.</p>
+    </div>
+
+    <div class="didyouknow">
+      <span class="dyk-icon">⚠️</span>
+      <div>
+        <div class="dyk-label">Tahukah Kamu?</div>
+        <p class="dyk-text">Psikolog Angela Duckworth menemukan bahwa <strong>grit</strong> (ketekunan jangka panjang) berkorelasi lebih tinggi dengan kesuksesan dibanding IQ — tapi grit yang diterapkan pada arah yang salah justru membuatmu semakin jauh dari pertumbuhan sejati.</p>
+      </div>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c5)">
+      <h2>Strategi Optimal Commitment</h2>
+      <p>Tiga pertanyaan yang membantu kamu memutuskan kapan harus bertahan dan kapan harus pergi:</p>
+      <p><strong>1. Apakah ini masih selaras dengan nilai-nilai inti saya?</strong> — Bukan sekadar kenyamanan, tapi nilai fundamentalmu sebagai manusia.</p>
+      <p><strong>2. Apakah saya masih bisa belajar dan berkembang di sini?</strong> — Stagnasi total adalah tanda yang kuat bahwa saatnya bergerak.</p>
+      <p><strong>3. Apakah bertahan membutuhkan saya untuk mengkhianati diri sendiri?</strong> — Kompromi kecil itu manusiawi. Tapi pengkhianatan diri secara terus-menerus adalah racun jangka panjang.</p>
+    </div>
+
+    <!-- QUIZ BAB 5 -->
+    <div class="quiz-wrap" id="quiz5">
+      <h3 class="quiz-title">🧩 Kuis: Komitmen atau Menghindari Diri?</h3>
+      <div class="quiz-counter" id="qc5"></div>
+      <div id="q5-container"></div>
+      <div id="q5-score" class="quiz-score"></div>
+    </div>
+
+    <div class="reflection-wrap" style="--accent:var(--c5)">
+      <h4>💭 Pertanyaan Refleksi</h4>
+      <p class="reflection-q">Ada situasi dalam hidupmu saat ini yang perlu kamu evaluasi — apakah itu growing pain yang harus kamu hadapi, atau red flag yang harus kamu tinggalkan?</p>
+    </div>
+
+    <div class="chap-nav">
+      <button class="chap-nav-btn prev-btn" onclick="goTo('chapter-4')">← Bab 4</button>
+      <button class="mark-done-btn" id="done5" onclick="markDone('chapter-5',5)">✓ Tandai Selesai</button>
+      <button class="chap-nav-btn next-btn" style="background:var(--c5)" onclick="goTo('chapter-6')">Bab 6 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 6 -->
+<section id="page-chapter-6" class="page">
+  <div class="page" style="display:block">
+    <div class="breadcrumb"><span onclick="goTo('cover')">Beranda</span> › <span onclick="goTo('toc')">Daftar Isi</span> › Bab 6</div>
+    <div class="chap-progress-bar"><div class="chap-progress-fill" id="cp6"></div></div>
+    <div class="chapter-header" style="--accent:var(--c6)">
+      <div class="chap-num-bg">06</div>
+      <span class="chap-tag" style="color:var(--c6)">BAB 6 &middot; AKSI NYATA</span>
+      <span class="chap-emoji">🚀</span>
+      <h1 class="chap-title" id="ct6">Aksi Nyata Hari Ini</h1>
+      <p class="chap-desc">Teori sudah cukup. Sekarang saatnya membangun kebiasaan yang mengubah hidupmu — mulai detik ini.</p>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c6)">
+      <p>Kamu sudah membaca 5 bab tentang growth mindset. Kamu tahu perbedaan fixed vs growth, kamu paham tentang resiliensi, lingkungan, hubungan, dan komitmen. Tapi semua itu tidak akan mengubah hidupmu jika berhenti di sini.</p>
+      <p><strong>Satu langkah kecil yang dilakukan hari ini lebih berharga dari seribu rencana besar yang hanya ada di kepala.</strong></p>
+    </div>
+
+    <!-- AFIRMASI HARIAN -->
+    <div class="affirm-daily" id="affirmDaily">
+      <div class="dyk-label" style="margin-bottom:1rem">✦ AFIRMASI HARIANMU</div>
+      <p id="affirmBig"></p>
+      <button class="affirm-change" onclick="nextAffirmBig()">🔄 Afirmasi Lain</button>
+    </div>
+
+    <div class="content-card" style="--accent:var(--c6)">
+      <h2>5 Kebiasaan Harian yang Mengubah Segalanya</h2>
+      <p><strong>1. Ganti "Saya tidak bisa" dengan "Saya belum bisa"</strong> — Satu kata ini mengaktifkan kemungkinan di otakmu.</p>
+      <p><strong>2. Rayakan proses, bukan hanya hasil</strong> — Setiap malam, akui satu hal yang kamu kerjakan dengan sungguh-sungguh hari ini.</p>
+      <p><strong>3. Cari umpan balik secara aktif</strong> — Tanyakan kepada seseorang yang kamu percaya: "Apa satu hal yang bisa saya lakukan lebih baik?"</p>
+      <p><strong>4. Tantang zona nyamanmu satu kali sehari</strong> — Tidak perlu besar. Bisa hanya berbicara dengan orang asing, mencoba rute baru, atau belajar satu hal baru.</p>
+      <p><strong>5. Refleksi 5 menit sebelum tidur</strong> — "Apa yang aku pelajari hari ini? Bagaimana aku bisa menerapkannya besok?"</p>
+    </div>
+
+    <div class="divider"><span>✦ CHECKLIST 30 HARI ✦</span></div>
+
+    <!-- CHECKLIST -->
+    <div class="checklist-wrap">
+      <h4 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:1rem">📅 Tantangan 30 Hari Growth Mindset</h4>
+      <div class="checklist-stats">
+        <div class="cl-stat"><div class="cl-stat-val" id="clDone">0</div><div class="cl-stat-label">Hari Selesai</div></div>
+        <div class="cl-stat"><div class="cl-stat-val" id="clStreak">0</div><div class="cl-stat-label">Hari Berturut-turut</div></div>
+        <div class="cl-stat"><div class="cl-stat-val" id="clPct">0%</div><div class="cl-stat-label">Progress</div></div>
+      </div>
+      <div class="checklist-grid" id="clGrid"></div>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-top:1rem;text-align:center" id="clMsg"></p>
+    </div>
+
+    <div class="divider"><span>✦ JURNAL AKHIR ✦</span></div>
+
+    <!-- JURNAL BAB 6 -->
+    <div class="journal-wrap" id="j6">
+      <h4>📝 Refleksi Perjalananku</h4>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem">Setelah membaca ebook ini, apa yang paling berkesan? Langkah pertama apa yang akan kamu ambil?</p>
+      <textarea id="jt6" placeholder="Yang paling berkesan dari buku ini adalah...&#10;&#10;Mulai besok, saya akan...&#10;&#10;Satu kebiasaan lama yang ingin saya ubah adalah..."></textarea>
+      <div class="journal-actions">
+        <button class="j-btn j-save" onclick="saveJournal('j6','jt6')">💾 Simpan</button>
+        <button class="j-btn j-clear" onclick="clearJournal('jt6')">🗑 Hapus</button>
+        <button class="j-btn j-view" onclick="viewJournal('j6')">📋 Lihat Catatan</button>
+      </div>
+      <div class="j-notes-list" id="j6-notes"></div>
+    </div>
+
+    <div style="text-align:center;margin:2rem 0">
+      <button class="btn-primary" style="background:linear-gradient(135deg,var(--c6),var(--c5))" onclick="document.getElementById('commitPop').classList.add('show')">
+        ✍️ Tulis Komitmenku
+      </button>
+    </div>
+
+    <!-- INFOGRAFIK -->
+    <div class="content-card" style="--accent:var(--c6)">
+      <h2>🗺 Ringkasan: Perjalananmu</h2>
+      <div class="infographic">
+        <div class="info-card" style="border-top:3px solid var(--c1)">
+          <span class="info-card-icon">🧠</span>
+          <div class="info-card-title" style="color:var(--c1)">Bab 1</div>
+          <div class="info-card-text">Kenali mindset-mu: Fixed vs Growth</div>
+        </div>
+        <div class="info-card" style="border-top:3px solid var(--c2)">
+          <span class="info-card-icon">💪</span>
+          <div class="info-card-title" style="color:var(--c2)">Bab 2</div>
+          <div class="info-card-text">Bangun resiliensi dari kegagalan</div>
+        </div>
+        <div class="info-card" style="border-top:3px solid var(--c3)">
+          <span class="info-card-icon">🌍</span>
+          <div class="info-card-title" style="color:var(--c3)">Bab 3</div>
+          <div class="info-card-text">Pilih lingkungan yang menumbuhkan</div>
+        </div>
+        <div class="info-card" style="border-top:3px solid var(--c4)">
+          <span class="info-card-icon">🔗</span>
+          <div class="info-card-title" style="color:var(--c4)">Bab 4</div>
+          <div class="info-card-text">Bangun hierarki hubungan yang sehat</div>
+        </div>
+        <div class="info-card" style="border-top:3px solid var(--c5)">
+          <span class="info-card-icon">⚡</span>
+          <div class="info-card-title" style="color:var(--c5)">Bab 5</div>
+          <div class="info-card-text">Komitmen cerdas pada pilihan besar</div>
+        </div>
+        <div class="info-card" style="border-top:3px solid var(--c6)">
+          <span class="info-card-icon">🚀</span>
+          <div class="info-card-title" style="color:var(--c6)">Bab 6</div>
+          <div class="info-card-text">Aksi 30 hari mulai detik ini</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chap-nav">
+      <button class="chap-nav-btn prev-btn" onclick="goTo('chapter-5')">← Bab 5</button>
+      <button class="mark-done-btn" id="done6" onclick="markDone('chapter-6',6)">✓ Tandai Selesai</button>
+      <button class="chap-nav-btn next-btn" style="background:var(--c6)" onclick="goTo('closing')">Penutup →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="page-closing" class="page">
+  <div style="padding:4rem 3rem;max-width:700px;margin:0 auto">
+    <div class="breadcrumb"><span onclick="goTo('cover')">Beranda</span> › Penutup</div>
+    <div class="chapter-header" style="--accent:var(--c5)">
+      <span class="chap-emoji">🌟</span>
+      <h1 class="chap-title">Selamat, Pejuang Mindset!</h1>
+      <p class="chap-desc">Kamu telah menyelesaikan perjalanan ini. Tapi ini bukan akhir — ini adalah awal.</p>
+    </div>
+    <div class="content-card" style="--accent:var(--c5)">
+      <p>Kamu baru saja menyelesaikan perjalanan luar biasa bersama riset Carol Dweck, Walter Mischel, K. Anders Ericsson, dan banyak pemikir besar lainnya. Tapi izinkan saya mengingatkan satu hal terakhir:</p>
+      <p><strong>Growth mindset bukan tujuan akhir. Ia adalah cara hidup.</strong></p>
+      <p>Kamu akan jatuh. Kamu akan meragukan dirimu sendiri. Kamu akan menemukan momen di mana fixed mindset mencoba merebut kembali kendali. Itu normal. Itu manusiawi.</p>
+      <p>Yang membedakanmu sekarang adalah <strong>kamu tahu apa yang terjadi</strong>, dan kamu punya pilihan untuk meresponsnya dengan berbeda.</p>
+    </div>
+    <div class="quote-block pulse-quote" style="--accent:var(--c5)">
+      <button class="quote-share" onclick="copyQuote('Menjadi lebih baik dari dirimu kemarin adalah satu-satunya kompetisi yang benar-benar bermakna. — Carol Dweck')">📋 Salin</button>
+      <p class="quote-text">Menjadi lebih baik dari dirimu kemarin adalah satu-satunya kompetisi yang benar-benar bermakna.</p>
+      <p class="quote-author">— Carol Dweck</p>
+    </div>
+    <div class="chap-nav">
+      <button class="chap-nav-btn prev-btn" onclick="goTo('chapter-6')">← Bab 6</button>
+      <button class="chap-nav-btn next-btn" style="background:var(--c5)" onclick="goTo('glossary')">Daftar Istilah →</button>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="page-glossary" class="page">
+  <div style="padding:4rem 3rem;max-width:800px;margin:0 auto">
+    <div class="breadcrumb"><span onclick="goTo('cover')">Beranda</span> › Daftar Istilah</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:2.5rem;margin-bottom:2rem">📚 Daftar Istilah</h1>
+    <div id="glossaryList"></div>
+    <div class="chap-nav" style="margin-top:3rem">
+      <button class="chap-nav-btn prev-btn" onclick="goTo('closing')">← Penutup</button>
+      <button class="chap-nav-btn next-btn" onclick="goTo('cover')">🏠 Kembali ke Awal</button>
+    </div>
+  </div>
+</section>
+
+</div><!-- /main -->
+
+<script>
+// ===== DATA =====
+const CHAPTERS = [
+  {id:'cover', label:'🏠 Beranda', color:'#888'},
+  {id:'toc', label:'📋 Daftar Isi', color:'#888'},
+  {id:'chapter-1', label:'Bab 1: Apa Itu Mindset?', color:'#4d96ff'},
+  {id:'chapter-2', label:'Bab 2: Kekuatan Resiliensi', color:'#ff6b6b'},
+  {id:'chapter-3', label:'Bab 3: Pengaruh Lingkungan', color:'#6bcb77'},
+  {id:'chapter-4', label:'Bab 4: Hierarki Hubungan', color:'#ffd93d'},
+  {id:'chapter-5', label:'Bab 5: Komitmen Berisiko Tinggi', color:'#c77dff'},
+  {id:'chapter-6', label:'Bab 6: Aksi Nyata Hari Ini', color:'#ff9a3c'},
+  {id:'closing', label:'✨ Penutup', color:'#c77dff'},
+  {id:'glossary', label:'📚 Daftar Istilah', color:'#888'},
+];
+
+const AFFIRMATIONS = [
+  "Saya terus berkembang setiap hari, satu langkah kecil sekaligus.",
+  "Kegagalan adalah guru terbaik yang pernah saya miliki.",
+  "Otakku adalah otot yang semakin kuat dengan setiap tantangan baru.",
+  "Saya tidak harus sempurna; saya hanya harus terus mencoba.",
+  "Setiap usaha yang saya lakukan memperkuat kemampuan saya.",
+  "Saya memilih untuk melihat tantangan sebagai kesempatan.",
+  "Kata 'belum' membuka pintu yang 'tidak' selalu menutup.",
+  "Saya berhak untuk tumbuh dan berubah menjadi lebih baik.",
+  "Pendapat orang tentang batas saya bukanlah batas saya.",
+  "Saya merayakan progres, bukan hanya pencapaian.",
+  "Keberanian untuk mencoba lebih berharga dari sempurnanya hasil.",
+  "Setiap versi saya yang lebih baik dimulai dari keputusan hari ini.",
+  "Saya percaya pada kemampuan otak saya untuk belajar hal baru.",
+  "Kesulitan hari ini adalah kekuatan saya esok hari.",
+  "Saya adalah penulis kisah pertumbuhan saya sendiri.",
+  "Proses belajar tidak pernah sia-sia, bahkan ketika hasilnya belum terlihat.",
+  "Saya memilih teman yang menginspirasi saya untuk menjadi lebih baik.",
+  "Kritik yang membangun adalah hadiah, bukan serangan.",
+  "Saya cukup berani untuk memulai, bahkan saat belum siap.",
+  "Hari ini saya lebih baik dari kemarin — itulah kemenangan sejati.",
+  "Saya tidak bersaing dengan siapapun selain diriku kemarin.",
+  "Usaha yang konsisten mengalahkan bakat yang malas.",
+  "Saya percaya prosesnya — hasilnya akan mengikuti.",
+  "Setiap 'tidak' yang saya terima membawa saya lebih dekat ke 'ya'.",
+  "Pikiran saya adalah tanah yang subur untuk ide-ide baru.",
+  "Saya belajar dari yang terbaik dan berbagi dengan yang membutuhkan.",
+  "Komitmen saya lebih kuat dari perasaan saya hari ini.",
+  "Saya tumbuh paling cepat di luar zona nyaman saya.",
+  "Mindset saya adalah pilihan yang saya buat setiap pagi.",
+  "Saya adalah bukti hidup bahwa manusia bisa terus berkembang.",
+];
+
+const QUIZZES = {
+  1: [
+    {q:"Kamu gagal ujian penting. Reaksi pertama yang paling menggambarkanmu adalah?",opts:["Mungkin aku memang nggak berbakat di bidang ini","Saya perlu mencari tahu di mana kelemahan saya dan belajar lebih keras","Ini memalukan sekali, saya nggak mau coba lagi","Saya minta bantuan teman yang lebih pintar"],ans:1,exp:"Growth mindset melihat kegagalan sebagai data dan kesempatan untuk belajar!"},
+    {q:"Temanmu berhasil meraih prestasi yang kamu impikan. Apa yang kamu rasakan?",opts:["Terinspirasi dan termotivasi untuk mencapainya juga","Sedikit iri, tapi senang untuknya","Merasa dirimu kurang dan tidak seharusnya bermimpi setinggi itu","Biasa saja, prestasi itu bukan segalanya"],ans:0,exp:"Melihat kesuksesan orang lain sebagai inspirasi adalah ciri growth mindset!"},
+    {q:"Menurutmu, bakat dan kecerdasan itu...",opts:["Sudah ditentukan sejak lahir dan tidak bisa banyak berubah","Bisa dikembangkan dengan usaha dan strategi yang tepat","Penting tapi bukan satu-satunya faktor kesuksesan","Tidak terlalu penting jika kamu kerja keras"],ans:1,exp:"Growth mindset percaya kemampuan bisa dikembangkan melalui usaha dan latihan!"},
+    {q:"Kamu diminta mengerjakan tugas yang belum pernah kamu lakukan sebelumnya. Reaksimu?",opts:["Panik dan ingin menghindarinya","Excited karena ini kesempatan belajar sesuatu yang baru","Bertanya apakah ada yang bisa membantumu mengerjakannya","Coba dulu dengan cara terbaik yang kamu bisa"],ans:1,exp:"Antusiasme terhadap hal baru adalah tanda growth mindset yang kuat!"},
+    {q:"Seseorang mengkritik hasil kerjamu. Bagaimana sikapmu?",opts:["Defensif dan merasa diserang secara personal","Terima dan analisis apakah kritik itu valid dan berguna","Sedih sebentar lalu abaikan","Minta penjelasan lebih lanjut dan catat untuk diperbaiki"],ans:3,exp:"Meminta klarifikasi dan menggunakan kritik sebagai umpan balik adalah growth mindset terbaik!"},
+  ],
+  2: [
+    {q:"'Rich vocabulary' dalam konteks resiliensi artinya...",opts:["Punya kosakata bahasa Inggris yang kaya","Bisa membedakan emosi negatif secara spesifik (frustrasi, malu, sedih, dll)","Sering membaca buku","Berbicara dengan kata-kata yang positif saja"],ans:1,exp:"Rich vocabulary = kemampuan memberi nama spesifik pada emosi, sehingga otak bisa merespons dengan tepat!"},
+    {q:"Saat gagal, orang dengan fixed mindset cenderung...",opts:["Mencari strategi baru yang lebih baik","Mengidentifikasi kegagalan sebagai bagian dari identitas mereka","Segera meminta bantuan mentor","Mengambil jeda singkat lalu mencoba kembali"],ans:1,exp:"Fixed mindset = kegagalan sebagai identitas ('Saya gagal = Saya tidak mampu')!"},
+    {q:"Autoregulasi paling efektif dimulai dari...",opts:["Menghindari situasi yang memicu emosi negatif","Memiliki alasan yang kuat dan jelas mengapa kamu melakukan sesuatu","Meditasi dan latihan pernapasan setiap pagi","Hanya bergaul dengan orang-orang positif"],ans:1,exp:"Komitmen pada tujuan yang bermakna adalah bentuk autoregulasi paling kuat!"},
+    {q:"Menurut riset Carol Dweck, pujian yang paling efektif untuk anak adalah...",opts:["Wah, kamu pintar sekali!","Hasil kerjamu luar biasa!","Kamu bekerja sangat keras untuk ini!","Kamu pasti anak yang berbakat!"],ans:2,exp:"Pujian pada proses (kerja keras) jauh lebih efektif dari pujian pada label (pintar/berbakat)!"},
+    {q:"'Flourishing' dalam konteks psikologi positif berarti...",opts:["Mendapatkan nilai tertinggi di kelas","Kondisi berkembang dan thriving secara menyeluruh dalam hidup","Tidak pernah mengalami emosi negatif","Sukses dalam karier profesional"],ans:1,exp:"Flourishing adalah kondisi berkembang secara holistik — bukan sekadar bebas dari masalah!"},
+  ],
+  3: [
+    {q:"'Korelasi tidak sama dengan kausalitas' dalam konteks mindset berarti...",opts:["Lingkungan buruk pasti menghasilkan mindset buruk","Mindset bagus hanya bisa muncul dari lingkungan bagus","Lingkungan mempengaruhi mindset, tapi tidak sepenuhnya menentukan","Tidak ada hubungan antara lingkungan dan mindset"],ans:2,exp:"Lingkungan berpengaruh kuat, tapi kamu tetap punya pilihan untuk membangun growth mindset!"},
+    {q:"Tanda teman yang mendukung growth mindset adalah...",opts:["Selalu memujimu tanpa syarat","Merayakan progresmu, jujur saat kamu salah, dan terus berkembang sendiri","Tidak pernah mengkritikmu","Selalu setuju dengan pendapatmu"],ans:1,exp:"Teman growth mindset terbaik adalah yang jujur, suportif, dan juga terus berkembang!"},
+    {q:"Guru yang paling efektif untuk menumbuhkan growth mindset adalah...",opts:["Yang memberikan nilai tinggi agar siswa percaya diri","Yang menyesuaikan standar agar tidak ada yang gagal","Yang menyampaikan kepercayaan pada kemampuan siswa sambil memberikan feedback spesifik","Yang selalu mengajarkan materi yang mudah terlebih dahulu"],ans:2,exp:"Kombinasi kepercayaan tinggi + feedback spesifik adalah formula guru growth mindset!"},
+    {q:"Ciri utama toxic environment yang menghambat growth mindset adalah...",opts:["Banyak tantangan dan tekanan kerja","Kegagalan dipakai sebagai senjata dan ada kompetisi tidak sehat","Standar yang tinggi dan ekspektasi yang besar","Perubahan yang cepat dan tidak pasti"],ans:1,exp:"Toxic environment memakai kegagalan sebagai serangan, bukan sebagai pelajaran!"},
+  ],
+  4: [
+    {q:"Fondasi terkuat inner circle yang mendukung growth mindset adalah...",opts:["Memiliki banyak pengaruh dan koneksi","Kesamaan nilai (values) yang fundamental","Status sosial dan ekonomi yang setara","Sudah kenal dalam waktu yang sangat lama"],ans:1,exp:"Same values = fondasi hubungan yang saling menguatkan growth mindset!"},
+    {q:"Menurut Harvard Study of Adult Development (80 tahun), prediktor terkuat kebahagiaan adalah...",opts:["Kekayaan finansial","Pencapaian akademik","Kualitas hubungan dengan orang lain","Kesehatan fisik yang prima"],ans:2,exp:"Kualitas hubungan mengalahkan kekayaan, ketenaran, dan IQ sebagai prediktor kebahagiaan!"},
+    {q:"Hubungan berbasis 'intimidation' berbahaya karena...",opts:["Menciptakan lingkungan yang tidak aman untuk mencoba dan gagal","Menguras energi secara emosional","Seringkali berakhir dengan konflik terbuka","Membuat kita terlalu bergantung pada orang lain"],ans:0,exp:"Intimidation merusak rasa aman yang diperlukan untuk tumbuh dan mengambil risiko!"},
+    {q:"Dalam hierarki hubungan optimal, pengaruh terkuat pertama datang dari...",opts:["Teman dekat sesama usia","Mentor profesional","Orang tua atau figur pengasuh utama","Komunitas dan masyarakat"],ans:2,exp:"Orang tua adalah pembentuk mindset pertama dan terkuat — membentuk fondasi cara pandang kita!"},
+  ],
+  5: [
+    {q:"Prinsip 'High Risk = High Commitment' dalam growth mindset artinya...",opts:["Selalu hindari risiko tinggi agar tidak gagal","Semakin besar risikonya, semakin dalam komitmen yang dibutuhkan","Hanya orang berani yang boleh mengambil risiko","Risiko tinggi pasti menghasilkan reward tinggi"],ans:1,exp:"Komitmen penuh pada keputusan berisiko tinggi adalah kunci, bukan jalan setengah!"},
+    {q:"Perbedaan 'red flag' vs 'growing pain' yang paling tepat adalah...",opts:["Red flag = rasa takut; growing pain = rasa sakit","Red flag = pelanggaran nilai inti yang berulang; growing pain = ketidaknyamanan pertumbuhan normal","Red flag = masalah eksternal; growing pain = masalah internal","Keduanya sama saja — tanda untuk keluar dari situasi"],ans:1,exp:"Red flag = nilai intimu dilanggar terus. Growing pain = ketidaknyamanan normal dari berkembang!"},
+    {q:"'Deliberate practice' menurut Ericsson yang benar adalah...",opts:["Berlatih selama mungkin setiap hari tanpa henti","Latihan strategis yang fokus pada kelemahan dan disertai refleksi","Berlatih dengan instruktur terbaik yang ada","Meniru persis cara berlatih orang yang sudah sukses"],ans:1,exp:"Deliberate practice bukan soal durasi, tapi fokus strategis pada kelemahan + refleksi konstan!"},
+    {q:"Tiga pertanyaan kunci untuk optimal commitment adalah...",opts:["Apakah ini menghasilkan uang, ketenaran, dan kesenangan?","Apakah ini mudah, cepat, dan pasti berhasil?","Apakah selaras nilai, masih bisa berkembang, dan tidak mengkhianati diri?","Apakah orang lain setuju, mendukung, dan akan membantu?"],ans:2,exp:"Nilai, pertumbuhan, dan integritas diri — tiga fondasi optimal commitment!"},
+  ],
+};
+
+const GLOSSARY = [
+  {term:"Growth Mindset", def:"Keyakinan bahwa kemampuan dan kecerdasan dapat dikembangkan melalui usaha, strategi, dan bimbingan. Dikembangkan oleh Carol Dweck dari Stanford University."},
+  {term:"Fixed Mindset", def:"Keyakinan bahwa kemampuan dan kecerdasan adalah sifat yang tetap dan bawaan lahir, tidak bisa banyak diubah melalui usaha."},
+  {term:"Resiliensi", def:"Kemampuan untuk bangkit dari kegagalan, kemunduran, atau tekanan dengan sikap yang lebih kuat dan bijaksana."},
+  {term:"Neuroplastisitas", def:"Kemampuan otak untuk mengubah strukturnya sendiri sebagai respons terhadap pengalaman baru dan pembelajaran. Dasar ilmiah dari growth mindset."},
+  {term:"Deliberate Practice", def:"Konsep K. Anders Ericsson: latihan yang disengaja, strategis, berfokus pada kelemahan spesifik, dan disertai refleksi terus-menerus."},
+  {term:"Emotional Granularity", def:"Kemampuan untuk membedakan dan memberi nama yang tepat pada emosi secara spesifik. Orang dengan granularitas emosi tinggi lebih resilient."},
+  {term:"Autoregulasi", def:"Kemampuan untuk mengatur reaksi emosional dan perilaku sendiri, terutama dalam situasi penuh tekanan."},
+  {term:"Efek Dunning-Kruger", def:"Fenomena kognitif di mana orang dengan kemampuan terbatas cenderung melebih-lebihkan kompetensi mereka — dan sebaliknya."},
+  {term:"Flourishing", def:"Kondisi berkembang dan thriving secara menyeluruh dalam hidup — bukan sekadar absennya masalah, tapi kehadiran pertumbuhan aktif."},
+  {term:"Delayed Gratification", def:"Kemampuan menunda kepuasan jangka pendek demi manfaat jangka panjang. Diuji dalam Marshmallow Test oleh Walter Mischel."},
+  {term:"Inner Circle", def:"Kelompok kecil orang-orang terdekat yang paling mempengaruhi pikiran, nilai, dan pertumbuhan kita sehari-hari."},
+  {term:"Red Flag", def:"Tanda bahaya nyata dalam suatu situasi atau hubungan — terutama pelanggaran nilai-nilai inti yang berulang — yang memerlukan perhatian serius."},
+  {term:"Growing Pain", def:"Ketidaknyamanan yang merupakan bagian normal dan sehat dari proses pertumbuhan dan keluar dari zona nyaman."},
+];
+
+const RELATIONSHIP_TIERS = [
+  {label:"Tier 1 — Fondasi", people:["Orang Tua / Wali", "Pasangan", "Figur Mentor Utama"]},
+  {label:"Tier 2 — Pengaruh Kuat", people:["Guru / Dosen Favorit", "Sahabat Dekat", "Pembimbing Spiritual"]},
+  {label:"Tier 3 — Jaringan Aktif", people:["Teman Seperjuangan", "Kolega Kerja", "Komunitas Inti"]},
+  {label:"Tier 4 — Lingkaran Luar", people:["Kenalan Profesional", "Komunitas Luas", "Masyarakat"]},
+];
+
+// ===== STATE =====
+let currentPage = 'cover';
+let affirmIdx = Math.floor(Math.random() * AFFIRMATIONS.length);
+let affirmBigIdx = Math.floor(Math.random() * AFFIRMATIONS.length);
+let quizState = {};
+let relState = {};
+let checklistState = JSON.parse(localStorage.getItem('cl30') || '{}');
+let readChapters = JSON.parse(localStorage.getItem('readChaps') || '{}');
+let isDark = localStorage.getItem('darkMode') !== 'false';
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  initStars();
+  buildNav();
+  buildTOC();
+  buildGlossary();
+  buildChecklist();
+  buildRelMap();
+  initQuizzes();
+  loadAffirmations();
+  loadMarkDone();
+  applyMode();
+  initScrollTracker();
+  initIntersectionObserver();
+  loadJournals();
+  loadCommit();
+  const saved = localStorage.getItem('fontSz');
+  if (saved) setFont(saved, true);
+});
+
+// ===== STARS =====
+function initStars() {
+  const c = document.getElementById('starCanvas');
+  const ctx = c.getContext('2d');
+  let stars = [];
+  function resize() { c.width = innerWidth; c.height = innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  for (let i = 0; i < 180; i++) {
+    stars.push({
+      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+      r: Math.random() * 1.5 + 0.3, vx: (Math.random()-0.5)*0.15,
+      vy: (Math.random()-0.5)*0.15, a: Math.random()
+    });
+  }
+  function draw() {
+    ctx.clearRect(0,0,c.width,c.height);
+    stars.forEach(s => {
+      s.x += s.vx; s.y += s.vy;
+      if (s.x < 0) s.x = c.width; if (s.x > c.width) s.x = 0;
+      if (s.y < 0) s.y = c.height; if (s.y > c.height) s.y = 0;
+      s.a += 0.005;
+      const alpha = 0.3 + 0.4 * Math.abs(Math.sin(s.a));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// ===== NAV =====
+function buildNav() {
+  const el = document.getElementById('navItems');
+  el.innerHTML = '';
+  CHAPTERS.forEach(ch => {
+    const isRead = readChapters[ch.id];
+    const d = document.createElement('div');
+    d.className = 'nav-item' + (isRead?' read':'') + (ch.id===currentPage?' active':'');
+    d.id = 'nav-' + ch.id;
+    d.style.setProperty('--accent', ch.color);
+    d.onclick = () => { goTo(ch.id); if(window.innerWidth<768) toggleMenu(); };
+    d.innerHTML = `<span class="dot" style="background:${ch.color}"></span>${ch.label}<span class="nav-read">✓</span>`;
+    el.appendChild(d);
+  });
+}
+
+function buildTOC() {
+  const g = document.getElementById('tocGrid');
+  const CHAP_DATA = [
+    {id:'chapter-1',num:'Bab 1',name:'Apa Itu Mindset?',desc:'Fixed vs Growth — kenali keyakinan yang mengubah segalanya',color:'var(--c1)'},
+    {id:'chapter-2',num:'Bab 2',name:'Kekuatan Resiliensi',desc:'Mengapa sebagian orang bangkit dari kegagalan',color:'var(--c2)'},
+    {id:'chapter-3',num:'Bab 3',name:'Pengaruh Lingkungan',desc:'Cara lingkungan membentuk mindset — dan cara memilihnya',color:'var(--c3)'},
+    {id:'chapter-4',num:'Bab 4',name:'Hierarki Hubungan',desc:'Membangun inner circle yang saling menguatkan',color:'var(--c4)'},
+    {id:'chapter-5',num:'Bab 5',name:'Komitmen Berisiko Tinggi',desc:'Kapan harus bertahan, kapan harus pergi',color:'var(--c5)'},
+    {id:'chapter-6',num:'Bab 6',name:'Aksi Nyata Hari Ini',desc:'30 hari tantangan untuk mengubah hidupmu',color:'var(--c6)'},
+    {id:'closing',num:'Penutup',name:'Selamat!',desc:'Kamu telah menyelesaikan perjalanan luar biasa ini',color:'var(--c5)'},
+    {id:'glossary',num:'Daftar Istilah',name:'Kamus Mindset',desc:'Semua istilah penting yang perlu kamu tahu',color:'#888'},
+  ];
+  g.innerHTML = '';
+  CHAP_DATA.forEach(ch => {
+    const d = document.createElement('div');
+    d.className = 'toc-card';
+    d.style.cssText = `border-left-color:${ch.color};`;
+    d.onclick = () => goTo(ch.id);
+    const done = readChapters[ch.id];
+    d.innerHTML = `<div class="toc-num" style="color:${ch.color}">${ch.num}${done?' ✓':''}</div><div class="toc-name">${ch.name}</div><div class="toc-desc">${ch.desc}</div>`;
+    g.appendChild(d);
+  });
+}
+
+function buildGlossary() {
+  const el = document.getElementById('glossaryList');
+  el.innerHTML = GLOSSARY.map(g => `
+    <div class="glossary-item">
+      <div class="glossary-term">${g.term}</div>
+      <div class="glossary-def">${g.def}</div>
+    </div>
+  `).join('');
+}
+
+function buildRelMap() {
+  const el = document.getElementById('relTiers');
+  if (!el) return;
+  el.innerHTML = '';
+  RELATIONSHIP_TIERS.forEach((tier, ti) => {
+    const d = document.createElement('div');
+    d.className = 'rel-tier';
+    const tags = tier.people.map((p, pi) => {
+      const key = `${ti}-${pi}`;
+      const state = relState[key] || '';
+      return `<span class="rel-tag ${state}" onclick="toggleRel(${ti},${pi},this)">${p}</span>`;
+    }).join('');
+    d.innerHTML = `<div class="rel-tier-label">${tier.label}</div><div class="rel-tier-tags">${tags}</div>`;
+    el.appendChild(d);
+  });
+}
+
+function toggleRel(ti, pi, el) {
+  const key = `${ti}-${pi}`;
+  const cur = relState[key] || '';
+  const next = cur === '' ? 'support' : cur === 'support' ? 'hinder' : '';
+  relState[key] = next;
+  el.className = 'rel-tag ' + next;
+}
+
+// ===== CHECKLIST =====
+function buildChecklist() {
+  const g = document.getElementById('clGrid');
+  if (!g) return;
+  g.innerHTML = '';
+  for (let i = 1; i <= 30; i++) {
+    const done = checklistState[i];
+    const d = document.createElement('div');
+    d.className = 'cl-day' + (done?' checked':'');
+    d.id = 'cl-' + i;
+    d.onclick = () => toggleCl(i);
+    d.innerHTML = done ? `<span>✓</span><span class="cl-day-num">${i}</span>` : `<span class="cl-day-num">${i}</span>`;
+    g.appendChild(d);
+  }
+  updateClStats();
+}
+
+function toggleCl(n) {
+  checklistState[n] = !checklistState[n];
+  localStorage.setItem('cl30', JSON.stringify(checklistState));
+  const el = document.getElementById('cl-'+n);
+  if (el) {
+    el.className = 'cl-day' + (checklistState[n]?' checked':'');
+    el.innerHTML = checklistState[n] ? `<span>✓</span><span class="cl-day-num">${n}</span>` : `<span class="cl-day-num">${n}</span>`;
+  }
+  updateClStats();
+}
+
+function updateClStats() {
+  const done = Object.values(checklistState).filter(Boolean).length;
+  let streak = 0;
+  for (let i = 30; i >= 1; i--) {
+    if (checklistState[i]) streak++; else break;
+  }
+  const el1 = document.getElementById('clDone');
+  const el2 = document.getElementById('clStreak');
+  const el3 = document.getElementById('clPct');
+  const elMsg = document.getElementById('clMsg');
+  if (el1) el1.textContent = done;
+  if (el2) el2.textContent = streak;
+  if (el3) el3.textContent = Math.round(done/30*100) + '%';
+  if (elMsg) {
+    if (done === 0) elMsg.textContent = '✦ Mulai hari ini! Centang hari pertamamu.';
+    else if (streak >= 7) elMsg.textContent = `🔥 Luar biasa! Kamu konsisten ${streak} hari berturut-turut!`;
+    else if (done >= 30) elMsg.textContent = '🏆 SELAMAT! Kamu telah menyelesaikan 30 hari tantangan!';
+    else elMsg.textContent = `⚡ ${done} dari 30 hari selesai. Streak kamu: ${streak} hari!`;
+  }
+}
+
+// ===== QUIZZES =====
+function initQuizzes() {
+  for (let b = 1; b <= 5; b++) {
+    if (QUIZZES[b]) renderQuiz(b);
+  }
+}
+
+function renderQuiz(bab) {
+  const qs = QUIZZES[bab];
+  if (!qs) return;
+  const container = document.getElementById(`q${bab}-container`);
+  const counter = document.getElementById(`qc${bab}`);
+  if (!container) return;
+  
+  quizState[bab] = { current: 0, score: 0, answered: [] };
+  counter.innerHTML = qs.map((_,i) => `<div class="quiz-dot" id="qd${bab}-${i}"></div>`).join('');
+  renderQuizQ(bab);
+}
+
+function renderQuizQ(bab) {
+  const qs = QUIZZES[bab];
+  const st = quizState[bab];
+  const container = document.getElementById(`q${bab}-container`);
+  const scoreEl = document.getElementById(`q${bab}-score`);
+  
+  if (st.current >= qs.length) {
+    container.style.display = 'none';
+    scoreEl.className = 'quiz-score show';
+    const pct = Math.round(st.score / qs.length * 100);
+    let msg = pct >= 80 ? '🎉 Luar biasa! Growth mindset kamu sudah kuat!' : 
+              pct >= 50 ? '💪 Bagus! Terus perkuat pemahamanmu!' : 
+              '🌱 Masih ada ruang untuk berkembang — coba lagi!';
+    scoreEl.innerHTML = `
+      <div class="score-val">${st.score}/${qs.length}</div>
+      <div class="score-msg">${msg}<br><small style="color:var(--text-muted)">${pct}% benar</small></div>
+      <br><button class="quiz-retry" onclick="retryQuiz(${bab})">🔄 Coba Lagi</button>
+    `;
+    return;
+  }
+  
+  const q = qs[st.current];
+  scoreEl.className = 'quiz-score';
+  container.style.display = '';
+  
+  const opts = q.opts.map((o, i) => 
+    `<button class="quiz-opt" onclick="answerQ(${bab},${i})">${o}</button>`
+  ).join('');
+  
+  container.innerHTML = `
+    <div class="quiz-q-num">Pertanyaan ${st.current + 1} dari ${qs.length}</div>
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-options">${opts}</div>
+    <div class="quiz-feedback" id="qfb${bab}"></div>
+  `;
+}
+
+function answerQ(bab, idx) {
+  const qs = QUIZZES[bab];
+  const st = quizState[bab];
+  const q = qs[st.current];
+  const opts = document.querySelectorAll(`#q${bab}-container .quiz-opt`);
+  const fb = document.getElementById(`qfb${bab}`);
+  
+  opts.forEach(o => o.disabled = true);
+  opts[q.ans].classList.add('correct');
+  
+  if (idx === q.ans) {
+    st.score++;
+    opts[idx].classList.add('correct');
+    fb.className = 'quiz-feedback show correct-fb';
+    fb.textContent = '✓ Betul! ' + q.exp;
+  } else {
+    opts[idx].classList.add('wrong');
+    fb.className = 'quiz-feedback show wrong-fb';
+    fb.textContent = '✗ ' + q.exp;
+  }
+  
+  document.getElementById(`qd${bab}-${st.current}`).classList.add('done');
+  st.answered.push(idx);
+  
+  setTimeout(() => {
+    st.current++;
+    renderQuizQ(bab);
+  }, 1800);
+}
+
+function retryQuiz(bab) {
+  quizState[bab] = { current: 0, score: 0, answered: [] };
+  const counter = document.getElementById(`qc${bab}`);
+  const qs = QUIZZES[bab];
+  counter.innerHTML = qs.map((_,i) => `<div class="quiz-dot" id="qd${bab}-${i}"></div>`).join('');
+  document.getElementById(`q${bab}-score`).className = 'quiz-score';
+  document.getElementById(`q${bab}-container`).style.display = '';
+  renderQuizQ(bab);
+}
+
+// ===== AFFIRMATIONS =====
+function loadAffirmations() {
+  const saved = localStorage.getItem('affirmIdx');
+  if (saved !== null) affirmIdx = parseInt(saved);
+  document.getElementById('affirmText').textContent = AFFIRMATIONS[affirmIdx];
+  document.getElementById('affirmBig').textContent = AFFIRMATIONS[affirmBigIdx];
+}
+
+function nextAffirm() {
+  const el = document.getElementById('affirmText');
+  el.style.opacity = 0;
+  affirmIdx = (affirmIdx + 1) % AFFIRMATIONS.length;
+  localStorage.setItem('affirmIdx', affirmIdx);
+  setTimeout(() => {
+    el.textContent = AFFIRMATIONS[affirmIdx];
+    el.style.opacity = 1;
+  }, 300);
+}
+
+function nextAffirmBig() {
+  const el = document.getElementById('affirmBig');
+  el.style.opacity = 0;
+  affirmBigIdx = (affirmBigIdx + 1) % AFFIRMATIONS.length;
+  setTimeout(() => {
+    el.textContent = AFFIRMATIONS[affirmBigIdx];
+    el.style.opacity = 1;
+  }, 300);
+}
+
+// ===== MINDSET TOGGLE =====
+function toggleMindset(inp) {
+  const fl = document.getElementById('tl-fixed');
+  const gl = document.getElementById('tl-growth');
+  if (inp.checked) {
+    fl.style.color = 'var(--text-muted)';
+    gl.style.color = 'var(--c3)';
+  } else {
+    fl.style.color = 'var(--c2)';
+    gl.style.color = 'var(--text-muted)';
+  }
+}
+
+// ===== MARK DONE =====
+function markDone(chapId, num) {
+  readChapters[chapId] = true;
+  localStorage.setItem('readChaps', JSON.stringify(readChapters));
+  const btn = document.getElementById('done' + num);
+  if (btn) {
+    btn.classList.add('done');
+    btn.textContent = '✓ Selesai Dibaca!';
+    btn.style.color = 'var(--c3)';
+    btn.style.borderColor = 'var(--c3)';
+  }
+  buildNav();
+  buildTOC();
+  confetti();
+}
+
+function loadMarkDone() {
+  for (let i = 1; i <= 6; i++) {
+    if (readChapters['chapter-'+i]) {
+      const btn = document.getElementById('done'+i);
+      if (btn) {
+        btn.classList.add('done');
+        btn.textContent = '✓ Selesai Dibaca!';
+        btn.style.color = 'var(--c3)';
+        btn.style.borderColor = 'var(--c3)';
+      }
+    }
+  }
+}
+
+// ===== CONFETTI =====
+function confetti() {
+  const colors = ['#4d96ff','#ff6b6b','#6bcb77','#ffd93d','#c77dff','#ff9a3c'];
+  for (let i = 0; i < 50; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.cssText = `
+      left:${Math.random()*100}vw;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      --dur:${1.5+Math.random()*2}s;
+      animation-delay:${Math.random()*0.5}s;
+      width:${5+Math.random()*8}px;
+      height:${5+Math.random()*8}px;
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+    `;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 3500);
+  }
+}
+
+// ===== JOURNAL =====
+function saveJournal(jId, taId) {
+  const ta = document.getElementById(taId);
+  if (!ta || !ta.value.trim()) return;
+  const key = `journal_${jId}`;
+  const existing = JSON.parse(localStorage.getItem(key) || '[]');
+  existing.push({ text: ta.value.trim(), ts: new Date().toLocaleString('id-ID') });
+  localStorage.setItem(key, JSON.stringify(existing));
+  ta.value = '';
+  showCopy('💾 Catatan tersimpan!');
+}
+
+function clearJournal(taId) {
+  const ta = document.getElementById(taId);
+  if (ta) ta.value = '';
+}
+
+function viewJournal(jId) {
+  const key = `journal_${jId}`;
+  const notes = JSON.parse(localStorage.getItem(key) || '[]');
+  const el = document.getElementById(`${jId}-notes`);
+  if (!el) return;
+  if (el.classList.contains('show')) { el.classList.remove('show'); return; }
+  el.innerHTML = notes.length ? notes.slice().reverse().map(n => `
+    <div class="j-note-item">
+      <div class="j-note-ts">📅 ${n.ts}</div>
+      <div style="white-space:pre-wrap">${n.text}</div>
+    </div>
+  `).join('') : '<p style="color:var(--text-muted);font-size:0.85rem">Belum ada catatan tersimpan.</p>';
+  el.classList.add('show');
+}
+
+function loadJournals() {
+  // Pre-load journals display state
+}
+
+// ===== COMMIT =====
+function saveCommit() {
+  const t = document.getElementById('commitText').value.trim();
+  if (!t) return;
+  localStorage.setItem('myCommit', t);
+  const d = document.getElementById('commitDisplay');
+  d.style.display = 'block';
+  d.innerHTML = `<div style="background:rgba(199,125,255,0.1);border:1px solid rgba(199,125,255,0.3);border-radius:8px;padding:1rem;color:var(--text)"><b style="color:var(--c5)">✦ Komitmenku:</b><br><em>"${t}"</em></div>`;
+  showCopy('✍️ Komitmen tersimpan!');
+}
+
+function closeCommit() {
+  document.getElementById('commitPop').classList.remove('show');
+}
+
+function loadCommit() {
+  const saved = localStorage.getItem('myCommit');
+  if (saved) {
+    document.getElementById('commitText').value = saved;
+    const d = document.getElementById('commitDisplay');
+    d.style.display = 'block';
+    d.innerHTML = `<div style="background:rgba(199,125,255,0.1);border:1px solid rgba(199,125,255,0.3);border-radius:8px;padding:1rem;color:var(--text)"><b style="color:var(--c5)">✦ Komitmenku:</b><br><em>"${saved}"</em></div>`;
+  }
+}
+
+// ===== COPY QUOTE =====
+function copyQuote(text) {
+  const formatted = `📚 "${text}\n\n— Mindset Tanpa Batas`;
+  navigator.clipboard.writeText(formatted).catch(() => {});
+  showCopy();
+}
+
+function showCopy(msg) {
+  const el = document.getElementById('copyNote');
+  el.textContent = msg || '✓ Tersalin ke clipboard!';
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+// ===== NAVIGATION =====
+function goTo(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + pageId);
+  if (target) {
+    target.classList.add('active');
+    currentPage = pageId;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    buildNav();
+    // Update nav active state
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + pageId);
+    if (navEl) navEl.classList.add('active');
+    // Set chapter accent color
+    const chapColors = {'chapter-1':'var(--c1)','chapter-2':'var(--c2)','chapter-3':'var(--c3)','chapter-4':'var(--c4)','chapter-5':'var(--c5)','chapter-6':'var(--c6)'};
+    document.documentElement.style.setProperty('--accent', chapColors[pageId] || '#4d96ff');
+    // Trigger typewriter for chapter titles
+    const titleEl = document.getElementById('ct' + pageId.replace('chapter-', ''));
+    if (titleEl) {
+      titleEl.classList.remove('typewriter');
+      void titleEl.offsetWidth;
+      titleEl.classList.add('typewriter');
+    }
+    // Re-trigger intersection observer
+    setTimeout(() => initIntersectionObserver(), 100);
+  }
+}
+
+// ===== SCROLL =====
+function initScrollTracker() {
+  window.addEventListener('scroll', () => {
+    const winH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = winH > 0 ? (window.scrollY / winH) * 100 : 0;
+    document.getElementById('readProgress').style.width = pct + '%';
+    
+    // Back to top
+    document.getElementById('backToTop').classList.toggle('show', window.scrollY > 400);
+    
+    // Chapter progress
+    const active = document.querySelector('.page.active');
+    if (active) {
+      const rect = active.getBoundingClientRect();
+      const chapH = active.offsetHeight - window.innerHeight;
+      if (chapH > 0) {
+        const chapPct = Math.min(100, Math.max(0, (-rect.top / chapH) * 100));
+        const fillEls = active.querySelectorAll('.chap-progress-fill');
+        fillEls.forEach(f => f.style.width = chapPct + '%');
+      }
+    }
+  });
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ===== INTERSECTION OBSERVER =====
+function initIntersectionObserver() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  
+  document.querySelectorAll('.content-card, .fact-box, .quote-block, .didyouknow, .glossary-item').forEach(el => {
+    obs.observe(el);
+  });
+}
+
+// ===== DARK/LIGHT MODE =====
+function toggleMode() {
+  isDark = !isDark;
+  localStorage.setItem('darkMode', isDark);
+  applyMode();
+}
+
+function applyMode() {
+  document.body.classList.toggle('light-mode', !isDark);
+  document.getElementById('modeBtn').innerHTML = isDark ? '🌙 <span class="label">Dark</span>' : '☀️ <span class="label">Light</span>';
+  document.getElementById('starCanvas').style.opacity = isDark ? '0.5' : '0.15';
+}
+
+// ===== FONT SIZE =====
+function setFont(val, silent) {
+  document.documentElement.style.setProperty('--font-size', val + 'px');
+  if (!silent) localStorage.setItem('fontSz', val);
+  const r = document.getElementById('fontRange');
+  if (r) r.value = val;
+}
+
+// ===== MENU TOGGLE =====
+function toggleMenu() {
+  document.getElementById('sidebar').classList.toggle('mobile-open');
+}
+
+// Close sidebar on outside click (mobile)
+document.addEventListener('click', (e) => {
+  const sb = document.getElementById('sidebar');
+  const mt = document.getElementById('menuToggle');
+  if (window.innerWidth < 768 && sb.classList.contains('mobile-open')) {
+    if (!sb.contains(e.target) && e.target !== mt) {
+      sb.classList.remove('mobile-open');
+    }
+  }
+});
+</script>
+</body>
+</html>
